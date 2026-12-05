@@ -46,6 +46,7 @@
   --velo: clamp(56px, 12vw, 140px);
   --ease: cubic-bezier(.22, .8, .2, 1);
   --barra-h: 68px;
+  --testata-h: 69px;
 }
 
 /* ---------- Base ---------- */
@@ -115,6 +116,16 @@ h2 { font-size: clamp(2.2rem, 5.2vw, 3.9rem); line-height: 1.04; }
   position: sticky; top: 0; z-index: 40; background: var(--latte);
   border-bottom: 1px solid transparent; transition: border-color .3s;
 }
+/* Sull'apertura: trasparente, poi piena quando si scorre (sfondo con opacity) */
+.testata--foto { background: transparent; isolation: isolate; }
+.testata--foto::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--latte); opacity: 0; transition: opacity .4s var(--ease); }
+.testata--foto.is-scorsa::before { opacity: 1; }
+.testata--foto .logo, .testata--foto .logo__sotto, .testata--foto .testata__nav a, .testata--foto .badge-demo, .testata--foto .testata__menu { transition: color .4s, border-color .4s; }
+.testata--foto:not(.is-scorsa) .logo, .testata--foto:not(.is-scorsa) .testata__nav a, .testata--foto:not(.is-scorsa) .testata__menu { color: var(--latte); }
+.testata--foto:not(.is-scorsa) .logo__sotto { color: rgba(251, 248, 244, .8); }
+.testata--foto:not(.is-scorsa) .logo, .testata--foto:not(.is-scorsa) .testata__nav a { text-shadow: 0 1px 14px rgba(38, 30, 27, .55); }
+.testata--foto:not(.is-scorsa) .badge-demo { color: var(--latte); border-color: rgba(251, 248, 244, .5); }
+.testata--foto:not(.is-scorsa) .testata__menu { border-color: rgba(251, 248, 244, .5); }
 .testata.is-scorsa { border-bottom-color: var(--linea); }
 .testata__in { display: flex; align-items: center; gap: 16px; min-height: 68px; }
 .logo { display: inline-flex; align-items: baseline; gap: 9px; text-decoration: none; color: var(--cacao); }
@@ -143,24 +154,59 @@ h2 { font-size: clamp(2.2rem, 5.2vw, 3.9rem); line-height: 1.04; }
 .velo--destra { border-radius: var(--velo) 0 0 0; }
 .velo img, [data-velo] img { width: 100%; height: 100%; object-fit: cover; }
 
-/* ---------- Apertura ---------- */
-.apertura { padding: 12px 0 clamp(16px, 4vw, 40px); }
-.apertura__in { display: grid; gap: 32px; }
-.apertura__foto { aspect-ratio: 4 / 4.4; margin-inline: calc(-1 * var(--margine)); border-radius: 0 0 var(--velo) 0; }
-.apertura__foto img { object-position: 50% 62%; }
-.apertura__testo { display: flex; flex-direction: column; align-items: flex-start; }
-.apertura h1 { font-size: clamp(2.9rem, 8.4vw, 6.4rem); line-height: .98; letter-spacing: -0.03em; font-weight: 300; margin-bottom: 22px; }
-.apertura__azioni { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+/* ---------- Apertura a tutta pagina ---------- */
+.apertura {
+  position: relative; isolation: isolate; overflow: hidden;
+  display: flex; align-items: flex-end;
+  min-height: 100vh; min-height: 100svh; /* svh: niente salti quando Safari mostra o nasconde le sue barre */
+  margin-top: calc(-1 * var(--testata-h));
+  padding: calc(var(--testata-h) + 28px) 0 calc(var(--barra-h) + 30px + env(safe-area-inset-bottom));
+  background: var(--cacao); color: var(--latte);
+}
+.apertura__sfondo { position: absolute; inset: 0; z-index: -2; transform-origin: 50% 30%; }
+.apertura__sfondo picture, .apertura__sfondo img { display: block; width: 100%; height: 100%; }
+.apertura__sfondo img { object-fit: cover; object-position: 50% 45%; }
+/* Sfumatura solo dove serve: un filo in alto per la testata, più decisa dietro al testo */
+.apertura::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(38, 30, 27, .5) 0, rgba(38, 30, 27, 0) 170px),
+    linear-gradient(0deg, rgba(38, 30, 27, .84) 0%, rgba(38, 30, 27, .62) 38%, rgba(38, 30, 27, 0) 66%);
+}
+.apertura__in { position: relative; }
+.apertura__testo { display: flex; flex-direction: column; align-items: flex-start; max-width: 660px; }
+.apertura .occhiello { color: var(--cipria); }
+.apertura .occhiello::before { background: var(--cipria); }
+.apertura h1 { color: var(--latte); font-size: clamp(2.75rem, 9.6vw, 6.6rem); line-height: .98; letter-spacing: -0.03em; font-weight: 300; margin-bottom: 18px; text-wrap: balance; }
+.apertura h1 em { color: var(--cipria); }
+.apertura .intro { color: rgba(251, 248, 244, .9); max-width: 30em; }
+.apertura__azioni { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+.btn--chiaro { --sfondo: transparent; --testo: var(--latte); --bordo: rgba(251, 248, 244, .6); }
+.btn--chiaro:hover { --sfondo: rgba(251, 248, 244, .14); --bordo: var(--latte); }
 .stato { display: inline-flex; align-items: center; gap: 10px; margin-top: 24px; font-size: .95rem; color: var(--cacao-chiaro); }
+.apertura .stato { margin-top: 20px; color: rgba(251, 248, 244, .86); }
 .stato__punto { width: 8px; height: 8px; border-radius: 50%; background: var(--cacao-chiaro); flex: none; }
-.is-aperto .stato__punto { background: #4F8A55; box-shadow: 0 0 0 4px rgba(79, 138, 85, .16); }
+.apertura .stato__punto { background: rgba(251, 248, 244, .6); }
+.is-aperto .stato__punto, .apertura .is-aperto .stato__punto { background: #7DBA83; box-shadow: 0 0 0 4px rgba(125, 186, 131, .2); }
 .stato--piccolo { margin: 0 0 12px; }
 @media (max-width: 380px) { .apertura__azioni .btn { width: 100%; } }
-@media (min-width: 720px) {
-  .apertura { padding-top: 24px; }
-  .apertura__in { grid-template-columns: 1.08fr .92fr; align-items: center; gap: clamp(32px, 6vw, 96px); }
-  .apertura__foto { order: 2; margin: 0; aspect-ratio: 4 / 5; max-height: calc(100vh - 120px); width: 100%; border-radius: 0 var(--velo) 0 0; }
-  .apertura__testo { order: 1; padding-bottom: 24px; }
+/* Telefoni bassi (iPhone SE): tutto più compatto */
+@media (max-height: 700px) and (max-width: 719px) {
+  .apertura { padding-bottom: calc(var(--barra-h) + 18px + env(safe-area-inset-bottom)); }
+  .apertura h1 { font-size: 2.6rem; margin-bottom: 12px; }
+  .apertura .intro { font-size: 1rem; }
+  .apertura__azioni { margin-top: 18px; gap: 8px; }
+  .apertura__azioni .btn--grande { min-height: 48px; padding-block: 10px; }
+  .apertura .stato { display: none; }
+}
+@media (min-width: 960px) {
+  .apertura { padding-bottom: clamp(56px, 10vh, 120px); }
+  .apertura::after {
+    background:
+      linear-gradient(180deg, rgba(38, 30, 27, .58) 0, rgba(38, 30, 27, .2) 90px, rgba(38, 30, 27, 0) 190px),
+      linear-gradient(90deg, rgba(38, 30, 27, .74) 0%, rgba(38, 30, 27, .42) 38%, rgba(38, 30, 27, 0) 64%),
+      linear-gradient(0deg, rgba(38, 30, 27, .4) 0%, rgba(38, 30, 27, 0) 40%);
+  }
 }
 
 /* ---------- Sezioni ---------- */
@@ -513,11 +559,15 @@ dialog .avviso { bottom: calc(110px + env(safe-area-inset-bottom)); }
 @media (min-width: 960px) { .avviso { bottom: 110px; } }
 
 /* ---------- Movimento (solo con JS e senza "riduci movimento") ---------- */
+/* Titoli divisi in righe: ogni riga sale da dietro il bordo della sua finestra */
+.riga { display: block; clip-path: inset(-0.15em -0.4em -0.3em -0.4em); }
+h1, h2 { text-wrap: balance; }
+.riga__in { display: inline-block; }
+.apertura__sfondo { will-change: transform; }
 @keyframes mostra-sicuro { to { opacity: 1; transform: none; clip-path: inset(0 0 0 0); } }
 html.movimento:not(.mov-ok) .apertura__testo > *,
 html.movimento:not(.mov-ok) .pc-apertura__testo > *,
-html.movimento:not(.mov-ok) .pc-apertura .chat,
-html.movimento:not(.mov-ok) .apertura__foto { opacity: 0; animation: mostra-sicuro 0s 2.5s forwards; }
+html.movimento:not(.mov-ok) .pc-apertura .chat { opacity: 0; animation: mostra-sicuro 0s 2.5s forwards; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }

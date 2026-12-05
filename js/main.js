@@ -6,7 +6,7 @@
   'use strict';
 
   var V = window.VB, C = V.C, $ = function (s, r) { return (r || document).querySelector(s); }, $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
-  var ICONA = function (id, cls) { return '<svg class="ic ' + (cls || '') + '" aria-hidden="true"><use href="img/icone.svg?v=2#' + id + '"/></svg>'; };
+  var ICONA = function (id, cls) { return '<svg class="ic ' + (cls || '') + '" aria-hidden="true"><use href="img/icone.svg?v=3#' + id + '"/></svg>'; };
   var norm = function (s) { return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, ' ').trim(); };
 
   /* ---------- Dati dal listino ---------- */
@@ -148,7 +148,7 @@
     AG.stato = 'carica';
     disegnaFoglio();
     conTempo((async function () {
-      var mod = await import(new URL('js/agendo.js?v=2', document.baseURI).href);
+      var mod = await import(new URL('js/agendo.js?v=3', document.baseURI).href);
       var api = await mod.collega({ slug: AGC.slug, firebase: AGC.firebase, appCheckSiteKey: AGC.appCheckSiteKey });
       return { mod: mod, api: api };
     })(), 12000).then(function (r) {
@@ -476,10 +476,10 @@
     bottone.addEventListener('click', function () {
       bottone.disabled = true; bottone.textContent = 'Carico la mappa…';
       var css = document.createElement('link');
-      css.rel = 'stylesheet'; css.href = 'js/vendor/leaflet/leaflet.css?v=2';
+      css.rel = 'stylesheet'; css.href = 'js/vendor/leaflet/leaflet.css?v=3';
       document.head.appendChild(css);
       var js = document.createElement('script');
-      js.src = 'js/vendor/leaflet/leaflet.js?v=2';
+      js.src = 'js/vendor/leaflet/leaflet.js?v=3';
       js.onload = function () {
         var riq = $('[data-mappa-box]'), div = document.createElement('div');
         div.className = 'mappa__leaflet'; riq.appendChild(div); riq.classList.add('is-mappa');

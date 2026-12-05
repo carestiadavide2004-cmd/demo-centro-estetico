@@ -7,7 +7,7 @@ L'epilazione è ritagliata per togliere il piede. Nessun video.
 
 | File (assets/img/…) | Pagina Pexels |
 |---|---|
-| apertura-*.webp | https://www.pexels.com/photo/6663594/ |
+| apertura-o-*.webp (orizzontale) e apertura-v-*.webp (verticale) | https://www.pexels.com/photo/11774389/ |
 | pietre-*.webp | https://www.pexels.com/photo/6663592/ |
 | viso-*.webp | https://www.pexels.com/photo/6663567/ |
 | corpo-*.webp | https://www.pexels.com/photo/6560264/ |
@@ -15,7 +15,7 @@ L'epilazione è ritagliata per togliere il piede. Nessun video.
 | mani-*.webp | https://www.pexels.com/photo/5238084/ |
 | epilazione-*.webp | https://www.pexels.com/photo/4672470/ |
 | ciglia-*.webp | https://www.pexels.com/photo/8558248/ |
-| centro-cabina-*.webp | https://www.pexels.com/photo/11774389/ |
+| centro-sala-*.webp | https://www.pexels.com/photo/35884502/ |
 | centro-ingresso-*.webp | https://www.pexels.com/photo/11774387/ |
 | centro-lettino-*.webp | https://www.pexels.com/photo/35884499/ |
 | buono-*.webp | https://www.pexels.com/photo/15093258/ |

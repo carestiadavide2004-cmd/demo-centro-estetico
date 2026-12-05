@@ -34,6 +34,13 @@ La prima volta, con 16 richieste insieme, non è arrivata nessuna foto; una alla
 | Buono regalo | 15093258 |
 | Pacchetti e altro | 6663566, 6663584, 6724305 |
 
+## Versione premium (5/12/2026)
+- [x] Apertura a tutta pagina (100svh) con foto Pexels 11774389: ritaglio verticale (telefono e tablet in verticale) e orizzontale (computer), WebP 640/1280/1920. Verticale 1280 = 239 KB, orizzontale 1280 = 96 KB. Caricata per prima (preload con media).
+- [x] Barra in alto trasparente sull'apertura, piena quando si scorre.
+- [x] Effetti allo scorrimento (vedi DIREZIONE.md). Con "riduci movimento" niente movimento.
+- [x] Foto grande del centro sostituita con 35884502 (niente doppioni). Tolte le foto non più usate (apertura-720/1440 e centro-cabina-720/1440), dopo aver controllato che nessun file le usasse.
+- [x] Controlli a 375×667, 390, 768 e 1440: testo mai coperto da barra o testata, una sola foto scaricata per misura, nessun errore.
+
 ## Da dove ripartire
 Fatto. Prossimo passo possibile: accendere Agendo (vedi DECISIONI.md). Per riprovare: `python3 -m http.server` dalla cartella e aprire il sito.
 Foto originali in _foto-originali/ (non in git), codici Pexels qui sopra.

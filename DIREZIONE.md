@@ -26,7 +26,8 @@ Lusso discreto da spa, luminoso e calmo: carta color latte, luce del mattino sul
 Ritocchi: aggiunti "Rosa profondo" e "Cacao chiaro" perché il rosa antico e la salvia, su fondo chiaro, non sono leggibili come testo.
 
 ## Firma visiva
-- **Il velo**: le foto principali hanno un solo angolo con una curva ampia e morbida, come un telo appoggiato. Le foto si scoprono con una tendina (clip-path) dall'alto.
+- **Il velo**: le foto principali hanno un solo angolo con una curva ampia e morbida, come un telo appoggiato. Le foto delle sezioni si scoprono con una tenda che sale (clip-path) e uno zoom da 1,08 a 1.
+- **Apertura a tutta pagina** (5/12/2026): cabina ad arco da bordo a bordo, 100svh, testo in basso a sinistra su una sfumatura scura solo dove serve. Barra in alto trasparente, piena appena si scorre.
 - **Il listino stampato**: righe sottili, prezzi in Newsreader allineati a destra con cifre tabellari, durata in piccolo maiuscoletto.
 - **Il buono**: biglietto color cipria con doppio filetto ottone, che si aggiorna mentre si scrive.
 
@@ -37,7 +38,11 @@ Ritocchi: aggiunti "Rosa profondo" e "Cacao chiaro" perché il rosa antico e la 
 
 ## Movimento (GSAP + ScrollTrigger locali)
 - Solo transform, opacity e clip-path. Niente scroll-jacking.
-- Apertura: foto che si scopre, titolo che sale. Titoli e foto delle sezioni che entrano una volta sola. Leggera parallasse sulle foto del centro.
+- Apertura: all'arrivo la foto passa da 1,08 a 1 e il titolo sale riga per riga. Scorrendo (scrub) la foto va più lenta del testo e si allarga appena (fino a 1,06); il testo sale e sfuma.
+- Titoli delle sezioni: divisi in righe; ogni riga sale da dietro il bordo della sua finestra (clip-path). Righe rifatte solo se cambia la larghezza.
+- Foto delle sezioni: tenda che sale (clip-path) + zoom 1,08 → 1. Leggera parallasse sulla foto grande del centro.
+- Listino e pacchetti: schede una dopo l'altra (0,08–0,12 s di ritardo). Buono: entra con un'inclinazione 3D (rotationX 16°, rotationY −10°) e si raddrizza.
+- Tutte le entrate partono una volta sola. Solo l'apertura è legata allo scorrimento.
 - Foglio di prenotazione dal basso (360 ms), barra in basso senza animazioni di forma.
 - prefers-reduced-motion: tutto visibile subito, nessun movimento.
 
