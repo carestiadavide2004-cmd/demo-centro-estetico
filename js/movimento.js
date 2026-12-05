@@ -102,7 +102,7 @@
       if (img) t.fromTo(img, { scale: 1.08 }, { scale: 1, duration: 1.8, ease: calma, clearProps: 'transform' }, 0);
     }
     $$('main section:not(.apertura) [data-velo]').forEach(function (el) { tenda(el); });
-    var primoLato = document.querySelector('.categoria:not([hidden]) .categoria__lato');
+    var primoLato = document.querySelector('[data-vetrina]');
     if (primoLato) tenda(primoLato);
 
     /* ---------- Listino e pacchetti: le schede entrano una dopo l'altra ---------- */

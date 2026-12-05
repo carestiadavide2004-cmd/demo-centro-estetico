@@ -96,8 +96,16 @@
         </div>
       </div>
       <div class="schede" role="tablist" aria-label="Categorie di trattamenti" data-schede></div>
-      <div class="listino" data-listino>
-        <noscript><p>Per vedere il listino e prenotare attiva JavaScript, oppure chiamaci al 324 080 6426.</p></noscript>
+      <div class="listino-corpo">
+        <!-- Vetrina: oggetto 3D o foto della categoria scelta (js/vetrina.js, caricato quando il listino si avvicina) -->
+        <div class="vetrina" aria-hidden="true" data-vetrina>
+          <div class="vetrina__strati" data-v-strati></div>
+          <canvas class="vetrina__tela" data-v-tela></canvas>
+          <div class="vetrina__immagini" data-v-immagini></div>
+        </div>
+        <div class="listino" data-listino>
+          <noscript><p>Per vedere il listino e prenotare attiva JavaScript, oppure chiamaci al 324 080 6426.</p></noscript>
+        </div>
       </div>
     </div>
   </section>

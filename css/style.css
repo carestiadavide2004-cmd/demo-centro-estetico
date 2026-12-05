@@ -233,16 +233,67 @@ h2 { font-size: clamp(2.2rem, 5.2vw, 3.9rem); line-height: 1.04; }
   transition: background-color .25s, color .25s, border-color .25s;
 }
 .scheda:hover { border-color: var(--cacao); color: var(--cacao); }
+@media (max-width: 389px) { .schede { gap: 6px; } .scheda { padding: 8px 13px; } }
 .scheda[aria-selected="true"] { background: var(--cacao); border-color: var(--cacao); color: var(--latte); }
 .scheda small { font-size: .78rem; opacity: .75; margin-left: 4px; font-variant-numeric: tabular-nums; }
 .categoria { display: grid; gap: 24px; }
-.categoria__foto { aspect-ratio: 16 / 10; border-radius: 0 var(--velo) 0 0; overflow: hidden; background: var(--avorio); }
-.categoria__foto img { width: 100%; height: 100%; object-fit: cover; }
 .categoria__intro { margin-top: 4px; font-family: var(--serif); font-size: clamp(1.25rem, 2vw, 1.5rem); line-height: 1.35; font-weight: 350; color: var(--cacao); max-width: 30em; }
 @media (min-width: 960px) {
-  .categoria { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(40px, 6vw, 88px); align-items: start; }
-  .categoria__lato { position: sticky; top: 100px; display: grid; gap: 24px; }
-  .categoria__foto { aspect-ratio: 4 / 5; }
+  .categoria { gap: 32px; }
+  .categoria__lato { display: grid; gap: 20px; }
+  .categoria__intro { margin-top: 0; }
+}
+
+/* ---------- Vetrina in cima al listino ----------
+   Telefono: fascia di circa un terzo dello schermo sotto le categorie.
+   Computer: colonna a sinistra che resta ferma mentre la lista scorre.
+   Si muovono solo transform e opacity. */
+.vetrina {
+  position: relative; overflow: hidden; isolation: isolate;
+  height: clamp(200px, 55vw, 340px); margin: 0 0 28px;
+  border-radius: 0 var(--velo) 0 0; background: #F3ECE6;
+}
+.vetrina__strati, .vetrina__strati i, .vetrina__tela, .vetrina__immagini, .vetrina__foto, .vetrina__ferma { position: absolute; inset: 0; }
+.vetrina__strati i { opacity: 0; transition: opacity 1.1s ease; }
+.vetrina__strati i.on { opacity: 1; }
+.vetrina__tela { width: 100%; height: 100%; opacity: 0; transition: opacity .6s ease; }
+.vetrina.is-pronta .vetrina__tela { opacity: 1; }
+.vetrina__immagini { pointer-events: none; }
+/* Foto e immagini ferme: aspettano fuori dal lato da cui entreranno */
+.vetrina__foto, .vetrina__ferma {
+  margin: 0; visibility: hidden;
+  transform: translate3d(calc(var(--da, 1) * 104%), 0, 0) scale(.94);
+}
+.vetrina__foto.on, .vetrina__ferma.on {
+  visibility: visible; transform: none;
+  transition: transform 1.25s cubic-bezier(.16, 1, .3, 1);
+}
+.vetrina__foto.via, .vetrina__ferma.via {
+  visibility: visible; transform: translate3d(calc(var(--a, -1) * 104%), 0, 0) scale(.96);
+  transition: transform .75s cubic-bezier(.55, 0, .75, .2), visibility 0s .75s;
+  visibility: hidden;
+}
+.vetrina__foto img { width: 100%; height: 100%; object-fit: cover; transform-origin: 50% 60%; }
+/* Poi un lento avvicinamento */
+.vetrina__foto.on img { animation: vetrina-zoom 16s cubic-bezier(.25, .1, .25, 1) .4s both; }
+@keyframes vetrina-zoom { from { transform: scale(1); } to { transform: scale(1.09); } }
+.vetrina__ferma { display: grid; place-items: center; }
+.vetrina__ferma img { height: 108%; width: auto; max-width: 100%; object-fit: contain; }
+.vetrina.is-3d .vetrina__ferma { display: none; }
+/* Senza 3D (riduci movimento o WebGL assente): immagini ferme, niente movimenti */
+.vetrina.is-ferma .vetrina__tela { display: none; }
+.vetrina.is-ferma .vetrina__foto, .vetrina.is-ferma .vetrina__ferma { transform: none; transition: none; }
+.vetrina.is-ferma .vetrina__foto.on img { animation: none; }
+@media (min-width: 960px) {
+  .listino-corpo { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(40px, 6vw, 88px); align-items: start; }
+  .vetrina {
+    position: sticky; top: calc(var(--testata-h) + 28px); margin: 0;
+    height: min(calc(100svh - var(--testata-h) - 56px), 640px); min-height: 440px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vetrina__foto, .vetrina__ferma { transform: none !important; transition: none !important; }
+  .vetrina__foto img { animation: none !important; }
 }
 .voci { border-top: 1px solid var(--cacao); }
 .voce {

@@ -56,7 +56,6 @@
     boxListino.innerHTML = C.categorie.map(function (c, i) {
       return '<div class="categoria" role="tabpanel" id="cat-' + c.id + '" aria-labelledby="tab-' + c.id + '"' + (i ? ' hidden' : '') + '>' +
         '<div class="categoria__lato">' +
-          '<figure class="categoria__foto"><img src="assets/img/' + c.foto + '-720.webp" srcset="assets/img/' + c.foto + '-720.webp 720w, assets/img/' + c.foto + '-1440.webp 1440w" sizes="(min-width: 960px) 36vw, 100vw" width="720" height="480" alt="' + V.esc(c.alt) + '" loading="lazy" decoding="async"></figure>' +
           '<p class="categoria__intro">' + V.esc(c.intro) + '</p>' +
           (c.zone ? '<p class="categoria__nota">' + ICONA('i-piu') + '<span>Puoi aggiungere più zone: durata e prezzo si sommano.</span></p>' : '') +
           (c.lavori && c.lavori.length ? '<button class="btn btn--linea categoria__lavori" type="button" data-lavori="' + c.id + '">' + ICONA('i-foto') + 'Guarda i lavori<small>' + c.lavori.length + ' foto</small></button>' : '') +
@@ -68,6 +67,7 @@
   }
   function mostraCategoria(id, fuoco, scorri) {
     if (!C.categorie.some(function (c) { return c.id === id; })) return;
+    vetrina(id);
     if (scorri && boxSchede) boxSchede.scrollIntoView({ block: 'start', behavior: V.ridotto() ? 'auto' : 'smooth' });
     $$('[data-scheda]', boxSchede).forEach(function (b) {
       var on = b.getAttribute('data-scheda') === id;
@@ -670,6 +670,102 @@
   }
 
   /* ==========================================================================
+     VETRINA in cima al listino: per ogni categoria un oggetto 3D (js/vetrina.js)
+     o una foto, sopra una tinta chiara. Gli strati di colore sfumano con opacity.
+     Con "riduci movimento", o se il 3D non parte: immagini ferme, senza movimenti.
+     ========================================================================== */
+  var VT = { box: $('[data-vetrina]'), cat: null, ordine: C.categorie.map(function (c) { return c.id; }), d3: null, modo: 'attesa', colore: 1 };
+  function schiarisci(hex, k) { // mescola con il bianco: il centro della sfumatura
+    var n = parseInt(hex.slice(1), 16), m = function (v) { return Math.round(v + (255 - v) * k); };
+    return 'rgb(' + m(n >> 16) + ',' + m((n >> 8) & 255) + ',' + m(n & 255) + ')';
+  }
+  function tintaDi(id) {
+    var c = C.categorie.find(function (x) { return x.id === id; }), v = c && c.vetrina;
+    if (v && v.oggetto === 'smalti' && C.smalti && C.smalti[VT.colore]) return 'smalto-' + VT.colore;
+    return 'cat-' + id;
+  }
+  function accendiTinta(chiave) {
+    $$('[data-v-strato]', VT.box).forEach(function (el) { el.classList.toggle('on', el.getAttribute('data-v-strato') === chiave); });
+    var el = $('[data-v-strato="' + chiave + '"]', VT.box);
+    if (VT.d3 && el) VT.d3.tinta(el.getAttribute('data-hex'));
+  }
+  function preparaVetrina() {
+    if (!VT.box) return;
+    var strati = [], img = [];
+    var strato = function (chiave, hex) {
+      strati.push('<i data-v-strato="' + chiave + '" data-hex="' + hex + '" style="background:radial-gradient(80% 85% at 50% 42%, ' + schiarisci(hex, .55) + ' 0%, ' + hex + ' 100%)"></i>');
+    };
+    C.categorie.forEach(function (c) {
+      var v = c.vetrina || {};
+      strato('cat-' + c.id, v.tinta || '#F3ECE6');
+      if (v.foto) img.push('<figure class="vetrina__foto" data-v-foto="' + c.id + '"><img data-src="assets/img/' + v.foto + '-720.webp" data-srcset="assets/img/' + v.foto + '-720.webp 720w, assets/img/' + v.foto + '-1080.webp 1080w" sizes="(min-width: 960px) 40vw, 100vw" alt="" decoding="async"></figure>');
+      else if (v.oggetto) img.push('<figure class="vetrina__ferma" data-v-ferma="' + c.id + '"><img data-src="assets/img/vetrina-' + v.oggetto + '-480.webp" data-srcset="assets/img/vetrina-' + v.oggetto + '-480.webp 480w, assets/img/vetrina-' + v.oggetto + '-960.webp 960w" sizes="(min-width: 960px) 34vw, 60vw" alt="" decoding="async"></figure>');
+    });
+    (C.smalti || []).forEach(function (sm, k) { strato('smalto-' + k, sm.tinta); });
+    $('[data-v-strati]', VT.box).innerHTML = strati.join('');
+    $('[data-v-immagini]', VT.box).innerHTML = img.join('');
+
+    var fermo = function (err) {
+      if (err) console.warn('La vetrina 3D non parte: restano le immagini ferme.', err);
+      VT.modo = 'ferma'; VT.d3 = null;
+      VT.box.classList.remove('is-3d'); VT.box.classList.add('is-ferma');
+      carica(); vetrina(VT.cat, true);
+    };
+    var carica = function () { // le immagini si scaricano solo quando il listino si avvicina
+      $$('img[data-src]', VT.box).forEach(function (im) {
+        if (VT.modo === '3d' && im.closest('.vetrina__ferma')) return; // col 3D le immagini ferme non servono
+        im.srcset = im.getAttribute('data-srcset'); im.src = im.getAttribute('data-src'); im.removeAttribute('data-src');
+      });
+    };
+    VT.cat = VT.ordine[0];
+    accendiTinta(tintaDi(VT.cat));
+    var gl = null;
+    if (document.documentElement.classList.contains('movimento') && window.IntersectionObserver && window.ResizeObserver) {
+      try { var c = document.createElement('canvas'); gl = c.getContext('webgl2') || c.getContext('webgl'); } catch (e) { gl = null; }
+    }
+    var io = new IntersectionObserver(function (e) {
+      if (!e[0].isIntersecting) return;
+      io.disconnect();
+      if (!gl) { fermo(); return; }
+      VT.modo = '3d'; VT.box.classList.add('is-3d');
+      carica();
+      import(new URL('js/vetrina.js?v=1', document.baseURI).href).then(function (m) {
+        VT.d3 = m.avvia($('[data-v-tela]', VT.box), { smalti: C.smalti || [] }, function (k) {
+          VT.colore = k;
+          var c = C.categorie.find(function (x) { return x.id === VT.cat; });
+          if (c && c.vetrina && c.vetrina.oggetto === 'smalti') accendiTinta('smalto-' + k);
+        });
+        window.VBvetrina = VT.d3;
+        var c0 = VT.cat; VT.cat = null;
+        accendiTinta(tintaDi(c0));
+        VT.box.classList.add('is-pronta');
+        vetrina(c0);
+      }).catch(fermo);
+    }, { rootMargin: '120% 0px' });
+    io.observe($('#trattamenti') || VT.box);
+  }
+  function vetrina(id, forza) {
+    if (!VT.box || !id || (id === VT.cat && !forza)) return;
+    var prima = VT.ordine.indexOf(VT.cat), dopo = VT.ordine.indexOf(id);
+    var dir = prima === -1 || dopo >= prima ? 1 : -1; // va avanti nella fila: entra da destra
+    VT.box.style.setProperty('--dir', dir);
+    VT.cat = id;
+    var c = C.categorie.find(function (x) { return x.id === id; }), v = (c && c.vetrina) || {};
+    accendiTinta(tintaDi(id));
+    // Foto (e immagini ferme): quella nuova entra dal lato, la vecchia esce dall'altro
+    $$('[data-v-foto], [data-v-ferma]', VT.box).forEach(function (f) {
+      var mia = f.getAttribute('data-v-foto') === id || (VT.modo !== '3d' && f.getAttribute('data-v-ferma') === id);
+      if (mia) {
+        f.classList.remove('via'); f.style.setProperty('--da', dir);
+        void f.offsetWidth; f.classList.add('on');
+      } else if (f.classList.contains('on')) {
+        f.style.setProperty('--a', -dir); f.classList.remove('on'); f.classList.add('via');
+      }
+    });
+    if (VT.d3) VT.d3.mostra(v.oggetto || null, dir);
+  }
+
+  /* ==========================================================================
      EVENTI
      ========================================================================== */
   costruisciListino();
@@ -679,6 +775,7 @@
   preparaBuoni();
   preparaMappa();
   preparaGalleria();
+  preparaVetrina();
   // Un link al sito con #unghie (o un'altra categoria) apre subito quella categoria
   if (location.hash && C.categorie.some(function (c) { return '#' + c.id === location.hash; })) {
     mostraCategoria(location.hash.slice(1));

@@ -49,9 +49,9 @@ La prima volta, con 16 richieste insieme, non è arrivata nessuna foto; una alla
 
 ## Vetrina 3D dentro il listino (5/12/2026)
 - [x] 0. Tolta la sezione separata della boccetta (HTML, CSS, codice, dati in config.js, js/boccetta.js, immagini boccetta-*). Three.js resta in js/vendor: serve alla vetrina.
-- [ ] 1. Vetrina in cima al listino
-- [ ] 2. Oggetti 3D (unghie, trucco, viso, sopracciglia) e foto per ceretta, laser, corpo
-- [ ] 3. Prestazioni, pausa, immagini ferme
+- [x] 1. Vetrina in cima al listino: sotto le pastiglie sul telefono (circa 214 px a 390), colonna ferma a sinistra sul computer. Al cambio categoria l'oggetto vecchio esce da un lato e il nuovo entra dall'altro girando, poi gira piano. Tinta di fondo a strati con opacity.
+- [x] 2. Oggetti 3D in js/vetrina.js: mascara (sopracciglia), tre smalti che cambiano colore (unghie), vasetto satinato con coperchio sollevato (viso), rossetto che si apre (trucco). Foto Pexels per ceretta, laser e corpo con la stessa entrata e zoom lento.
+- [x] 3. Un solo canvas, caricato quando il listino si avvicina; si ferma fuori schermo e con la scheda nascosta (provato: 0 disegni fuori schermo). Pixel ratio massimo 2. Immagini ferme vetrina-<oggetto>-480/960.webp con riduci movimento o senza WebGL.
 - [ ] 4. Controlli, 3 punti deboli, ?v=, pubblicazione
 
 ## Da dove ripartire
