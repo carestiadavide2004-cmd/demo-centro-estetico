@@ -311,7 +311,7 @@ h2 { font-size: clamp(2.2rem, 5.2vw, 3.9rem); line-height: 1.04; }
 .pacchetto__include { display: grid; gap: 4px; padding: 12px 0; border-block: 1px solid var(--linea); font-size: .93rem; }
 .pacchetto__include li { display: flex; gap: 8px; }
 .pacchetto__include li::before { content: ""; width: 5px; height: 5px; margin-top: .62em; border-radius: 50%; background: var(--rosa); flex: none; }
-.pacchetto__meta { font-size: .78rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--cacao-chiaro); }
+.pacchetto__meta { text-wrap: balance; font-size: .78rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--cacao-chiaro); }
 .pacchetto__prezzi { display: flex; align-items: baseline; gap: 12px; margin-top: auto; padding-top: 6px; }
 .pacchetto__prezzo { font-family: var(--serif); font-size: 2rem; font-weight: 400; font-variant-numeric: lining-nums; }
 .pacchetto__invece { font-size: .9rem; color: var(--cacao-chiaro); }

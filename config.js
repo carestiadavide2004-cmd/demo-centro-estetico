@@ -161,11 +161,11 @@ window.CONFIG = {
       intro: "Laser a diodo, con una seduta ogni quattro-sei settimane. Si comincia sempre da una consulenza.",
       trattamenti: [
         { id: "laser-consulenza", nome: "Consulenza e prova", descrizione: "La prima volta: guardiamo pelle e peli e facciamo una prova su una piccola zona.", durata: 30, prezzo: 0 },
-        { id: "laser-viso", nome: "Viso", descrizione: "Baffetto e mento.", durata: 20, prezzo: 30 },
-        { id: "laser-ascelle", nome: "Ascelle", descrizione: "Seduta singola.", durata: 20, prezzo: 35 },
-        { id: "laser-inguine", nome: "Inguine", descrizione: "Seduta singola, linea del costume o totale.", durata: 30, prezzo: 45, da: true },
-        { id: "laser-mezza-gamba", nome: "Mezza gamba", descrizione: "Seduta singola, dalla caviglia al ginocchio.", durata: 40, prezzo: 70 },
-        { id: "laser-gambe", nome: "Gambe intere", descrizione: "Seduta singola, dalla caviglia all'inguine.", durata: 60, prezzo: 120 }
+        { id: "laser-viso", nome: "Viso", descrizione: "Baffetto e mento, una seduta.", durata: 20, prezzo: 30 },
+        { id: "laser-ascelle", nome: "Ascelle", descrizione: "Tutte e due, una seduta.", durata: 20, prezzo: 35 },
+        { id: "laser-inguine", nome: "Inguine", descrizione: "Linea del costume o totale, una seduta.", durata: 30, prezzo: 45, da: true },
+        { id: "laser-mezza-gamba", nome: "Mezza gamba", descrizione: "Dalla caviglia al ginocchio, una seduta.", durata: 40, prezzo: 70 },
+        { id: "laser-gambe", nome: "Gambe intere", descrizione: "Dalla caviglia all'inguine, una seduta.", durata: 60, prezzo: 120 }
       ],
       nota: "Pacchetti da 6 sedute"
     },
@@ -219,7 +219,7 @@ window.CONFIG = {
   pacchetti: [
     {
       id: "pacchetto-laser", nome: "Laser ascelle e inguine", etichetta: "6 sedute", foto: "pacchetto-laser",
-      alt: "Operatrice con guanti rosa che passa il laser sulla gamba di una cliente",
+      alt: "Manipolo del laser appoggiato sulla gamba di una cliente, sul lettino bianco",
       descrizione: "Sei sedute per due zone, una ogni quattro-sei settimane. Prima serve la consulenza gratuita.",
       include: [{ id: "laser-ascelle", volte: 6 }, { id: "laser-inguine", volte: 6 }],
       durata: 50, sedute: 6, prezzo: 390

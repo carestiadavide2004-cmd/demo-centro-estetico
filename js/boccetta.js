@@ -50,7 +50,7 @@ export function avvia(sez) {
       const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(i, i * 0.97, i * 0.94), side: THREE.DoubleSide }));
       m.position.set(x, y, z); m.lookAt(0, 0, 0); s.add(m);
     };
-    pannello(2.2, 10, -7, 1, 3.5, 1.9);  // striscia alta a sinistra
+    pannello(3.2, 10, -7, 1, 3.5, 1.35); // striscia alta a sinistra, larga e morbida
     pannello(1.4, 10, 7, 1, 1.5, 1.2);   // striscia sottile a destra
     pannello(9, 2.5, 0, 8, 1, 0.8);      // dall'alto
     return pmrem.fromScene(s, 0.015).texture;
@@ -66,7 +66,7 @@ export function avvia(sez) {
 
   /* ---------- Materiali ---------- */
   const vetro = new THREE.MeshPhysicalMaterial({
-    color: 0xffffff, metalness: 0, roughness: 0.04,
+    color: 0xffffff, metalness: 0, roughness: 0.09,
     transmission: 1, thickness: 0.6, ior: 1.46,
     attenuationColor: new THREE.Color('#efe4e6'), attenuationDistance: 5,
     envMap: studio, envMapIntensity: 1.0, specularIntensity: 0.9
@@ -292,7 +292,8 @@ export function avvia(sez) {
       const el = passi[attivo], g = ganci[attivo % ganci.length], s = segni[attivo];
       const stretto = palco.clientWidth < 760;
       const sinistra = !stretto && el.dataset.lato === 'sx';
-      v.set(sinistra ? -g.r : g.r, g.y, 0);
+      // Sul telefono la linea parte dalla base della boccetta: corta, fino alla didascalia sotto
+      if (stretto) v.set(0.62, -1.38, 0.62); else v.set(sinistra ? -g.r : g.r, g.y, 0);
       perno.localToWorld(v); v.project(camera);
       const ox = tela.offsetLeft, oy = tela.offsetTop;
       const x = ox + (v.x * 0.5 + 0.5) * W, y = oy + (-v.y * 0.5 + 0.5) * Hc;
