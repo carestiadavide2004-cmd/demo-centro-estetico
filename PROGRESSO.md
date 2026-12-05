@@ -54,6 +54,13 @@ La prima volta, con 16 richieste insieme, non è arrivata nessuna foto; una alla
 - [x] 3. Un solo canvas, caricato quando il listino si avvicina; si ferma fuori schermo e con la scheda nascosta (provato: 0 disegni fuori schermo). Pixel ratio massimo 2. Immagini ferme vetrina-<oggetto>-480/960.webp con riduci movimento o senza WebGL.
 - [x] 4. Controlli a 390, 375×667 e 1440: tutte le categorie, entrate e uscite, tinte, foto, "Guarda i lavori", carrello, riduci movimento. Revisione da designer, 3 punti: (1) oggetti più grandi sul telefono, (2) astuccio del rossetto con fasce lucide e marchio, (3) il mascara si apre appena e mostra lo stelo. In più: niente incrocio al centro tra oggetto vecchio e nuovo, pastiglie su due righe anche a 375, 3D scaricato solo quando si comincia a scorrere. File alla versione 5 (main.js 6, vetrina.js 1). Pubblicato.
 
+## Vetrina: foto grandi con il 3D piccolo nell'angolo (5/12/2026)
+- [x] Rimesse le foto delle categorie (recuperate dal commit 9b8431c): foto grande con entrata dal lato e zoom lento.
+- [x] Oggetto 3D piccolo nell'angolo in basso a destra, sopra la foto (circa 100 px sul telefono, un quarto della vetrina sul computer), entra e esce dal bordo destro e gira piano. Boccette più piccole e vicine. Ceretta, laser e corpo: solo foto.
+- [x] Foto mani e viso girate in orizzontale: l'oggetto non copre unghie e viso.
+- [x] Tolte le foto vetrina-ceretta/laser/corpo (non più usate). Immagini ferme ritagliate attorno all'oggetto (240 e 480 px).
+- [x] Controllo a 390, 375 e 1440, ?v=, pubblicato.
+
 ## Da dove ripartire
 Fatto. Prossimo passo possibile: accendere Agendo (vedi DECISIONI.md). Per riprovare: `python3 -m http.server` dalla cartella e aprire il sito.
 Foto originali in _foto-originali/ (non in git), codici Pexels qui sopra.

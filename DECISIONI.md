@@ -62,3 +62,10 @@ Prima (sessione precedente): spazio vuoto sotto l'apertura, durata in maiuscolo,
 - Dati in config.js: "vetrina" in ogni categoria (oggetto o foto, tinta) e "smalti" (colori e tinte).
 - Prestazioni: un solo canvas e un solo oggetto alla volta. Il ciclo si ferma quando la vetrina non si vede o la scheda è nascosta, e quando c'è una foto senza oggetti in movimento. Pixel ratio massimo 2. Il modulo si scarica quando il listino è a poco più di uno schermo di distanza.
 - Con riduci movimento o senza WebGL: niente 3D (non si scarica), immagini ferme degli oggetti ricavate dal 3D e foto senza zoom.
+
+## Vetrina: foto grandi e 3D piccolo (5/12/2026)
+- Ogni categoria ha di nuovo la sua foto grande (le stesse di prima della vetrina 3D). Le foto Pexels nuove di ceretta, laser e corpo sono state tolte.
+- Il 3D è una tela piccola nell'angolo in basso a destra (170 px di larghezza sul telefono, 46% della vetrina sul computer): l'oggetto ne occupa circa il 60%, il resto serve a non tagliarlo mentre gira. Entra ed esce sempre dal bordo destro, così non attraversa la foto.
+- Il vetro 3D non può vedere la foto dietro di sé: prende il colore medio dell'angolo della foto (calcolato da main.js), così le boccette e il vasetto hanno il colore giusto.
+- Foto mani e viso girate in orizzontale (specchio: true in config.js): senza, l'oggetto copriva le unghie e il viso.
+- Telefono: meno segmenti nei modelli; la tela è piccola, quindi il lavoro per la scheda grafica è molto minore di prima.

@@ -3,7 +3,7 @@
 ## Foto
 Tutte le foto vengono da **Pexels** (licenza Pexels: uso gratuito, anche commerciale, senza obbligo di attribuzione).
 Scaricate, scaldate leggermente nel tono (stesso trattamento per tutte) e convertite in WebP a 720 e 1440 px di larghezza (le foto della galleria a 720 e 1280).
-Nessun video. Le foto della vetrina del listino sono a 720 (telefono, orizzontale) e 1080 px (computer, verticale).
+Nessun video. Le foto delle categorie sono le foto grandi della vetrina del listino.
 
 | File (assets/img/…) | Pagina Pexels |
 |---|---|
@@ -18,10 +18,14 @@ Nessun video. Le foto della vetrina del listino sono a 720 (telefono, orizzontal
 | pacchetto-relax-*.webp | https://www.pexels.com/photo/6663566/ |
 | prodotti-*.webp | https://www.pexels.com/photo/6724305/ |
 | pacchetto-laser-*.webp | https://www.pexels.com/photo/35103880/ |
-| vetrina-ceretta-*.webp | https://www.pexels.com/photo/8272391/ |
-| vetrina-laser-*.webp | https://www.pexels.com/photo/263201/ |
-| vetrina-corpo-*.webp | https://www.pexels.com/photo/3865676/ |
-| vetrina-mascara, -smalti, -vasetto, -rossetto (480 e 960) | Non sono foto: immagini ferme degli oggetti 3D della vetrina (js/vetrina.js), usate con "riduci movimento" o senza WebGL |
+| ciglia-*.webp | https://www.pexels.com/photo/8558248/ |
+| mani-*.webp (nella vetrina è girata in orizzontale) | https://www.pexels.com/photo/5238084/ |
+| epilazione-*.webp | https://www.pexels.com/photo/4672470/ |
+| laser-*.webp | https://www.pexels.com/photo/16032298/ |
+| viso-*.webp (nella vetrina è girata in orizzontale) | https://www.pexels.com/photo/6663567/ |
+| massaggi-*.webp | https://www.pexels.com/photo/6560273/ |
+| trucco-*.webp | https://www.pexels.com/photo/6662437/ |
+| vetrina-mascara, -smalti, -vasetto, -rossetto (240 e 480 px di altezza) | Non sono foto: immagini ferme degli oggetti 3D della vetrina (js/vetrina.js), usate con "riduci movimento" o senza WebGL |
 
 ## Galleria "Guarda i lavori" (assets/img/lavori/, WebP a 720 e 1280 px)
 Foto di esempio da Pexels, mostrate con la scritta "Foto di esempio". Per una cliente vera si sostituiscono con le sue foto (stessi nomi, oppure nomi nuovi in config.js).

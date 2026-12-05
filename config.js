@@ -92,9 +92,10 @@ window.CONFIG = {
      lavori = le foto della galleria "Guarda i lavori" (in assets/img/lavori, senza "-720.webp"):
      per una cliente vera basta mettere le sue foto con gli stessi nomi, o cambiare i nomi qui.
      trattamento = l'id del trattamento che il pulsante "Prenota questo" aggiunge.  */
-  /* Vetrina in cima al listino: per ogni categoria un oggetto 3D
-     (mascara, smalti, vasetto, rossetto) oppure una foto (assets/img/<foto>-720 e -1080),
-     e la tinta chiara dello sfondo. Senza vetrina: resta solo la tinta di base. */
+  /* Vetrina in cima al listino: per ogni categoria la foto grande (assets/img/<foto>-720 e -1440)
+     e, se c'è, un piccolo oggetto 3D nell'angolo in basso a destra (mascara, smalti, vasetto, rossetto).
+     tinta: il colore chiaro che si vede mentre le foto cambiano.
+     specchio: true gira la foto in orizzontale, così mani o viso non stanno sotto l'oggetto. */
   smalti: [
     { nome: "Cipria", smalto: "#D9A6A0", tinta: "#F6E5E1" },
     { nome: "Rosso classico", smalto: "#A3172A", tinta: "#F5DFDC" },
@@ -105,7 +106,7 @@ window.CONFIG = {
   categorie: [
     {
       id: "sopracciglia", nome: "Sopracciglia e ciglia", breve: "Sopracciglia",
-      vetrina: { oggetto: "mascara", tinta: "#EFE5E8" },
+      vetrina: { foto: "ciglia", oggetto: "mascara", tinta: "#EFE5E8", alt: "Estetista che pettina il sopracciglio di una cliente con uno scovolino" },
       intro: "Sguardo definito senza trucco: forma, laminazione, tinta ed extension.",
       trattamenti: [
         { id: "definizione-sopracciglia", nome: "Definizione sopracciglia", descrizione: "Forma studiata sul viso, con pinzetta e cera.", durata: 20, prezzo: 12 },
@@ -128,7 +129,7 @@ window.CONFIG = {
     },
     {
       id: "unghie", nome: "Unghie",
-      vetrina: { oggetto: "smalti", tinta: "#F5DFDC" },
+      vetrina: { foto: "mani", specchio: true, oggetto: "smalti", tinta: "#F5DFDC", alt: "Manicure con lima bianca su un tavolo chiaro, con lo smalto accanto" },
       intro: "Mani e piedi curati, con smalto classico, semipermanente o gel.",
       trattamenti: [
         { id: "manicure", nome: "Manicure", descrizione: "Forma, cuticole, massaggio alle mani e smalto classico.", durata: 40, prezzo: 18 },
@@ -152,7 +153,7 @@ window.CONFIG = {
     },
     {
       id: "ceretta", nome: "Ceretta", zone: true,
-      vetrina: { foto: "vetrina-ceretta", tinta: "#F3EADB", alt: "Stecca di legno che mescola la cera dorata in un pentolino" },
+      vetrina: { foto: "epilazione", tinta: "#F3EADB", alt: "Gambe lisce sul bordo di una vasca bianca, accanto a una pianta" },
       intro: "Cera tiepida o brasiliana, con prodotti delicati e lozione lenitiva.",
       trattamenti: [
         { id: "ceretta-gambe", nome: "Gambe intere", descrizione: "Dalla caviglia all'inguine.", durata: 40, prezzo: 25 },
@@ -167,7 +168,7 @@ window.CONFIG = {
     },
     {
       id: "laser", nome: "Epilazione laser", breve: "Laser", zone: true,
-      vetrina: { foto: "vetrina-laser", tinta: "#EDEFEC", alt: "Cabina luminosa con lettino bianco" },
+      vetrina: { foto: "laser", tinta: "#EDEFEC", alt: "Manipolo bianco del laser appoggiato sulla gamba di una cliente, su un lettino" },
       intro: "Laser a diodo, con una seduta ogni quattro-sei settimane. Si comincia sempre da una consulenza.",
       trattamenti: [
         { id: "laser-consulenza", nome: "Consulenza e prova", descrizione: "La prima volta: guardiamo pelle e peli e facciamo una prova su una piccola zona.", durata: 30, prezzo: 0 },
@@ -181,7 +182,7 @@ window.CONFIG = {
     },
     {
       id: "viso", nome: "Viso",
-      vetrina: { oggetto: "vasetto", tinta: "#EAEDE5" },
+      vetrina: { foto: "viso", specchio: true, oggetto: "vasetto", tinta: "#EAEDE5", alt: "Massaggio al viso con pietra gua sha, mani dell'estetista e telo rosa" },
       intro: "Pelle pulita, idratata e luminosa, con prodotti scelti per il tuo tipo di pelle.",
       trattamenti: [
         { id: "pulizia-viso", nome: "Pulizia viso", descrizione: "Detersione, vapore, estrazione delicata e maschera finale.", durata: 60, prezzo: 50 },
@@ -191,7 +192,7 @@ window.CONFIG = {
     },
     {
       id: "corpo", nome: "Corpo e massaggi", breve: "Corpo",
-      vetrina: { foto: "vetrina-corpo", tinta: "#F0E8DF", alt: "Oli per massaggio, lavanda secca e pietre su un telo di lino" },
+      vetrina: { foto: "massaggi", tinta: "#F0E8DF", alt: "Schiena con pietre calde nere allineate, su un lettino bianco" },
       intro: "Per staccare, sciogliere le tensioni o sentire le gambe più leggere.",
       trattamenti: [
         { id: "massaggio-rilassante", nome: "Massaggio rilassante", descrizione: "Movimenti lenti e avvolgenti con olio tiepido, su tutto il corpo.", durata: 50, prezzo: 45 },
@@ -201,7 +202,7 @@ window.CONFIG = {
     },
     {
       id: "trucco", nome: "Trucco",
-      vetrina: { oggetto: "rossetto", tinta: "#F3E2DF" },
+      vetrina: { foto: "trucco", oggetto: "rossetto", tinta: "#F3E2DF", alt: "Palette di ombretti nei toni del rosa, del beige e del marrone" },
       intro: "Per un giorno qualunque, una sera speciale o il tuo matrimonio.",
       trattamenti: [
         { id: "trucco-giorno", nome: "Trucco giorno", descrizione: "Pelle luminosa e occhi leggeri, che durano fino a sera.", durata: 40, prezzo: 30 },

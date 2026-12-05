@@ -6,7 +6,7 @@
   'use strict';
 
   var V = window.VB, C = V.C, $ = function (s, r) { return (r || document).querySelector(s); }, $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
-  var ICONA = function (id, cls) { return '<svg class="ic ' + (cls || '') + '" aria-hidden="true"><use href="img/icone.svg?v=5#' + id + '"/></svg>'; };
+  var ICONA = function (id, cls) { return '<svg class="ic ' + (cls || '') + '" aria-hidden="true"><use href="img/icone.svg?v=6#' + id + '"/></svg>'; };
   var norm = function (s) { return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, ' ').trim(); };
 
   /* ---------- Dati dal listino ---------- */
@@ -162,7 +162,7 @@
     AG.stato = 'carica';
     disegnaFoglio();
     conTempo((async function () {
-      var mod = await import(new URL('js/agendo.js?v=5', document.baseURI).href);
+      var mod = await import(new URL('js/agendo.js?v=6', document.baseURI).href);
       var api = await mod.collega({ slug: AGC.slug, firebase: AGC.firebase, appCheckSiteKey: AGC.appCheckSiteKey });
       return { mod: mod, api: api };
     })(), 12000).then(function (r) {
@@ -490,10 +490,10 @@
     bottone.addEventListener('click', function () {
       bottone.disabled = true; bottone.textContent = 'Carico la mappa…';
       var css = document.createElement('link');
-      css.rel = 'stylesheet'; css.href = 'js/vendor/leaflet/leaflet.css?v=5';
+      css.rel = 'stylesheet'; css.href = 'js/vendor/leaflet/leaflet.css?v=6';
       document.head.appendChild(css);
       var js = document.createElement('script');
-      js.src = 'js/vendor/leaflet/leaflet.js?v=5';
+      js.src = 'js/vendor/leaflet/leaflet.js?v=6';
       js.onload = function () {
         var riq = $('[data-mappa-box]'), div = document.createElement('div');
         div.className = 'mappa__leaflet'; riq.appendChild(div); riq.classList.add('is-mappa');
@@ -686,8 +686,30 @@
   }
   function accendiTinta(chiave) {
     $$('[data-v-strato]', VT.box).forEach(function (el) { el.classList.toggle('on', el.getAttribute('data-v-strato') === chiave); });
-    var el = $('[data-v-strato="' + chiave + '"]', VT.box);
-    if (VT.d3 && el) VT.d3.tinta(el.getAttribute('data-hex'));
+  }
+  // Il vetro 3D non vede la foto che ha dietro: gli diamo il colore medio dell'angolo in basso a destra
+  var ANGOLO = {};
+  function coloreAngolo(id, img) {
+    if (ANGOLO[id]) return ANGOLO[id];
+    if (!img || !img.complete || !img.naturalWidth) return null;
+    try {
+      var c = document.createElement('canvas'); c.width = c.height = 8;
+      var x = c.getContext('2d'), w = img.naturalWidth, h = img.naturalHeight;
+      var specchio = img.closest('.vetrina__foto--specchio'); // foto girata: l'angolo destro è a sinistra nel file
+      x.drawImage(img, specchio ? 0 : w * 0.6, h * 0.55, w * 0.4, h * 0.45, 0, 0, 8, 8);
+      var d = x.getImageData(0, 0, 8, 8).data, r = 0, g = 0, b = 0;
+      for (var i = 0; i < d.length; i += 4) { r += d[i]; g += d[i + 1]; b += d[i + 2]; }
+      var n = d.length / 4, hex = function (v) { return ('0' + Math.round(v / n).toString(16)).slice(-2); };
+      ANGOLO[id] = '#' + hex(r) + hex(g) + hex(b);
+    } catch (e) { return null; }
+    return ANGOLO[id];
+  }
+  function tintaVetro(id) {
+    if (!VT.d3) return;
+    var img = $('[data-v-foto="' + id + '"] img', VT.box);
+    var col = coloreAngolo(id, img);
+    if (col) VT.d3.tinta(col);
+    else if (img) img.addEventListener('load', function () { if (VT.cat === id && VT.d3) { var c2 = coloreAngolo(id, img); if (c2) VT.d3.tinta(c2, true); } }, { once: true });
   }
   function preparaVetrina() {
     if (!VT.box) return;
@@ -698,8 +720,8 @@
     C.categorie.forEach(function (c) {
       var v = c.vetrina || {};
       strato('cat-' + c.id, v.tinta || '#F3ECE6');
-      if (v.foto) img.push('<figure class="vetrina__foto" data-v-foto="' + c.id + '"><img data-src="assets/img/' + v.foto + '-720.webp" data-srcset="assets/img/' + v.foto + '-720.webp 720w, assets/img/' + v.foto + '-1080.webp 1080w" sizes="(min-width: 960px) 40vw, 100vw" alt="" decoding="async"></figure>');
-      else if (v.oggetto) img.push('<figure class="vetrina__ferma" data-v-ferma="' + c.id + '"><img data-src="assets/img/vetrina-' + v.oggetto + '-480.webp" data-srcset="assets/img/vetrina-' + v.oggetto + '-480.webp 480w, assets/img/vetrina-' + v.oggetto + '-960.webp 960w" sizes="(min-width: 960px) 34vw, 60vw" alt="" decoding="async"></figure>');
+      if (v.foto) img.push('<figure class="vetrina__foto' + (v.specchio ? ' vetrina__foto--specchio' : '') + '" data-v-foto="' + c.id + '"><img data-src="assets/img/' + v.foto + '-720.webp" data-srcset="assets/img/' + v.foto + '-720.webp 720w, assets/img/' + v.foto + '-1440.webp 1440w" sizes="(min-width: 960px) 40vw, 100vw" alt="" decoding="async"' + (v.posizione ? ' style="object-position:' + v.posizione + '"' : '') + '></figure>');
+      if (v.oggetto) img.push('<figure class="vetrina__ferma" data-v-ferma="' + c.id + '"><img data-src="assets/img/vetrina-' + v.oggetto + '-240.webp" data-srcset="assets/img/vetrina-' + v.oggetto + '-240.webp 1x, assets/img/vetrina-' + v.oggetto + '-480.webp 2x" alt="" decoding="async"></figure>');
     });
     (C.smalti || []).forEach(function (sm, k) { strato('smalto-' + k, sm.tinta); });
     $('[data-v-strati]', VT.box).innerHTML = strati.join('');
@@ -729,7 +751,7 @@
       if (!gl) { fermo(); return; }
       VT.modo = '3d'; VT.box.classList.add('is-3d');
       carica();
-      import(new URL('js/vetrina.js?v=1', document.baseURI).href).then(function (m) {
+      import(new URL('js/vetrina.js?v=2', document.baseURI).href).then(function (m) {
         VT.d3 = m.avvia($('[data-v-tela]', VT.box), { smalti: C.smalti || [] }, function (k) {
           VT.colore = k;
           var c = C.categorie.find(function (x) { return x.id === VT.cat; });
@@ -762,7 +784,7 @@
         f.style.setProperty('--a', -dir); f.classList.remove('on'); f.classList.add('via');
       }
     });
-    if (VT.d3) VT.d3.mostra(v.oggetto || null, dir);
+    if (VT.d3) { tintaVetro(id); VT.d3.mostra(v.oggetto || null); }
   }
 
   /* ==========================================================================

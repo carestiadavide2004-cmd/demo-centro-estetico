@@ -82,7 +82,7 @@ export function avvia(tela, colori, aColore) {
   const crema = new THREE.MeshPhysicalMaterial({ color: new THREE.Color('#fbf5ef'), roughness: 0.55, sheen: 0.6, sheenColor: 0xffffff });
   const rossettoMat = new THREE.MeshPhysicalMaterial({ color: new THREE.Color('#8f1d2c'), roughness: 0.34, clearcoat: 0.5, clearcoatRoughness: 0.25, sheen: 0.3, sheenColor: 0xffd6d6 });
 
-  const SEG = telefono ? 48 : 96;
+  const SEG = telefono ? 36 : 72; // oggetti piccoli: bastano meno segmenti
   const tornio = (punti, mat, seg) => new THREE.Mesh(new THREE.LatheGeometry(punti.map(([x, y]) => new THREE.Vector2(x, y)), seg || SEG), mat);
   // Profilo di un cilindro con spigoli arrotondati (r raggio, h altezza, b smusso), chiuso sopra e sotto
   function cilindro(r, h, b, sotto = true, sopra = true) {
@@ -195,11 +195,10 @@ export function avvia(tela, colori, aColore) {
     const da = pezzi.map(() => new THREE.Color()), a = pezzi.map(() => new THREE.Color());
     const o = {
       pezzi, w: 3.75, h: 1.95,
-      // Vetrina larga: in fila. Vetrina alta: più strette, quella al centro davanti
-      inclina(stretto) {
-        const dx = stretto ? 1.3 : 0.98, dz = stretto ? 0 : -0.35;
-        pezzi.forEach((pz, i) => { pz.p.position.x = pz.x0 = (i - 1) * dx; pz.p.position.z = posti[i][1] + (i === 1 ? 0 : dz); });
-        o.w = stretto ? 3.75 : 3.1;
+      // Piccole e vicine: quella al centro un po' più avanti
+      inclina() {
+        pezzi.forEach((pz, i) => { pz.p.position.x = pz.x0 = (i - 1) * 0.9; pz.p.position.z = i === 1 ? 0.3 : -0.3; });
+        o.w = 3.0;
       },
       azzera() {
         k = 0; cambio = 0; prossimo = 3.4;
@@ -352,18 +351,20 @@ export function avvia(tela, colori, aColore) {
     camera.updateProjectionMatrix();
     const d = camera.position.length();
     visibileH = 2 * d * TAN; visibileW = visibileH * camera.aspect;
-    stretto = camera.aspect > 1.2; // vetrina larga e bassa (telefono, tablet)
+    stretto = camera.aspect > 1.05; // tela più larga che alta: mascara più in diagonale
     Object.values(pronti).forEach(adatta);
     sporco = true;
   }
-  // Ogni oggetto si adatta alla vetrina: occupa circa tre quarti dell'altezza
+  // La tela è nell'angolo in basso a destra della foto: l'oggetto sta a destra e in basso,
+  // il resto della tela serve a non tagliarlo mentre gira. Entra ed esce dal bordo destro.
   function adatta(o) {
     if (o.inclina) o.inclina(stretto);
-    const s = Math.min(visibileH * (stretto ? 0.8 : 0.62) / o.h, visibileW * (stretto ? 0.7 : 0.9) / o.w);
+    const s = Math.min(visibileW * 0.6 / o.w, visibileH * 0.8 / o.h);
     o.scala = s;
     o.radice.scale.setScalar(s);
-    o.radice.position.y = -o.h * s * 0.5 + (stretto ? 0.1 : -0.18);
-    o.fuori = visibileW / 2 + o.w * s * 0.75 + 0.4; // distanza da cui entra
+    o.radice.position.x = visibileW / 2 - visibileW * 0.07 - o.w * s / 2;
+    o.radice.position.y = -visibileH / 2 + visibileH * 0.1 + 0.05;
+    o.fuori = (visibileW / 2 - o.radice.position.x) + o.w * s * 0.7 + 0.3;
   }
   let sporco = true, larghezzaPrima = 0;
   const osserva = new ResizeObserver(() => {
@@ -387,17 +388,17 @@ export function avvia(tela, colori, aColore) {
     o.pezzi.forEach((pz) => { if (pz.x0 === undefined) pz.x0 = pz.p.position.x; });
   }
 
-  function mostra(nome, dir) {
-    dir = dir || 1;
+  function mostra(nome) {
+    const dir = 1; // sempre dal bordo destro, dove sta l'angolo
     if (attuale && attuale.o.nome === nome) return;
-    if (attuale) { uscenti.push({ o: attuale.o, dir, t: 0, giro: attuale.giro }); attuale = null; }
+    if (attuale) { uscenti.push({ o: attuale.o, dir: -1, t: 0, giro: attuale.giro }); attuale = null; }
     if (!nome || !fabbriche[nome]) { sporco = true; avviaCiclo(); return; }
     const o = oggetto(nome);
     adatta(o); prepara(o); o.azzera();
     // Se lo stesso oggetto stava ancora uscendo, lo riprende da capo
     for (let i = uscenti.length - 1; i >= 0; i--) if (uscenti[i].o === o) uscenti.splice(i, 1);
-    // Se un oggetto sta uscendo, il nuovo parte un attimo dopo: non si incrociano al centro
-    attuale = { o, dir, t: uscenti.length ? -0.32 : 0, giro: 0, stato: 'entra' };
+    // Se un oggetto sta uscendo, il nuovo parte dopo: non si incrociano
+    attuale = { o, dir, t: uscenti.length ? -0.5 : 0, giro: 0, stato: 'entra' };
     posa(o, dir * o.fuori, 0, true);
     if (!visibile) inAttesa = attuale; // entra quando la vetrina si vede
     avviaCiclo();
