@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Per i centri estetici: come funziona il sito · Velia</title>
+<meta name="description" content="Un sito per il tuo centro estetico: listino con prezzi e durate, pacchetti, buoni regalo e prenotazioni dal telefono, su WhatsApp o con gli orari liberi veri. Progetto dimostrativo.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#FBF8F4">
+<link rel="icon" href="favicon.ico?v=1" sizes="any">
+<link rel="icon" type="image/svg+xml" href="img/favicon.svg?v=1">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=1">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:site_name" content="Velia Beauty Center">
+<meta property="og:title" content="Per i centri estetici: il listino che si prenota dal telefono">
+<meta property="og:description" content="Listino, pacchetti, buoni regalo e prenotazioni su WhatsApp o con gli orari liberi veri. Progetto dimostrativo.">
+<meta property="og:url" content="https://carestiadavide2004-cmd.github.io/demo-centro-estetico/per-centri-estetici.html">
+<meta property="og:image" content="https://carestiadavide2004-cmd.github.io/demo-centro-estetico/img/og.jpg?v=1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/newsreader-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/albert-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css?v=1">
+<script>(function(h){h.classList.add('js');try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)h.classList.add('movimento')}catch(e){}})(document.documentElement)</script>
+<script src="config.js?v=1" defer></script>
+<script src="js/vendor/gsap.min.js?v=1" defer></script>
+<script src="js/vendor/ScrollTrigger.min.js?v=1" defer></script>
+<script src="js/comune.js?v=1" defer></script>
+<script src="js/movimento.js?v=1" defer></script>
+</head>
+<body class="pagina-centri">
+<a class="salta" href="#contenuto">Vai al contenuto</a>
+
+<header class="testata" data-testata>
+  <div class="contenitore testata__in">
+    <a class="logo" href="./" aria-label="Velia Beauty Center, apri il sito di esempio"><span class="logo__nome">Velia</span><span class="logo__sotto">Beauty Center</span></a>
+    <span class="badge-demo">Demo</span>
+    <nav class="testata__nav" aria-label="In questa pagina">
+      <a href="#come">Come funziona</a>
+      <a href="#prenotazioni">Prenotazioni</a>
+      <a href="#listino">Listino e buoni</a>
+      <a href="#domande">Domande</a>
+    </nav>
+    <div class="testata__azioni">
+      <a class="btn btn--pieno btn--piccolo testata__cta" href="./#trattamenti">Prova il sito</a>
+    </div>
+  </div>
+</header>
+
+<main id="contenuto">
+  <section class="pc-apertura" aria-labelledby="titolo">
+    <div class="contenitore pc-apertura__in">
+      <div class="pc-apertura__testo">
+        <p class="occhiello" data-sale><span>Per i centri estetici</span></p>
+        <h1 id="titolo" data-titolo>Il tuo listino, <em>prenotabile</em> dal telefono.</h1>
+        <p class="intro" data-sale>Le clienti scelgono i trattamenti, vedono durata e prezzo e prenotano in un minuto. A te arriva tutto in ordine: su WhatsApp, oppure direttamente in agenda, con gli orari liberi veri.</p>
+        <div class="apertura__azioni" data-sale>
+          <a class="btn btn--pieno btn--grande" href="./#trattamenti">Prova come una cliente<svg class="ic" aria-hidden="true"><use href="img/icone.svg?v=1#i-freccia"/></svg></a>
+          <a class="btn btn--linea btn--grande" href="#come">Come funziona</a>
+        </div>
+      </div>
+      <figure class="chat" data-sale>
+        <div class="chat__barra" aria-hidden="true"><span class="chat__iniziale">G</span><div><p class="chat__nome">Giulia, dal sito</p><p class="chat__sotto">nuova prenotazione</p></div><svg class="ic"><use href="img/icone.svg?v=1#i-wa"/></svg></div>
+        <div class="chat__corpo">
+          <div class="chat__msg">
+            <p>Ciao! Vorrei prenotare dal sito.<br>Nome: Giulia Rossi<br>Giovedì 17 dicembre alle 15:30</p>
+            <p>- Pulizia viso profonda (60 min) € 50<br>- Semipermanente mani (50 min) € 28</p>
+            <p>Durata totale: 1 h 50 min<br><strong>Totale indicativo: € 78</strong></p>
+            <span class="chat__ora" aria-hidden="true">18:42</span>
+          </div>
+          <div class="chat__msg chat__msg--mia"><p>Ciao Giulia, confermato: ti aspettiamo giovedì alle 15:30.</p><span class="chat__ora" aria-hidden="true">18:50</span></div>
+        </div>
+        <figcaption>Esempio di messaggio: nomi e prezzi sono dimostrativi.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="sez" id="come" aria-labelledby="come-titolo">
+    <div class="contenitore">
+      <div class="sez-testa sez-testa--riga">
+        <div>
+          <p class="occhiello">Come funziona</p>
+          <h2 id="come-titolo" data-titolo>Dal telefono della cliente <em>al tuo</em></h2>
+        </div>
+        <p class="intro" data-sale>Nessuna app da scaricare e nessuna password per le clienti. Si apre il sito e si prenota.</p>
+      </div>
+      <ol class="pc-passi" role="list">
+        <li data-sale><span>1</span><h3>Sceglie i trattamenti</h3><p>Dal listino diviso per categorie, con durata e prezzo accanto a ogni voce. Può aggiungerne più di uno.</p></li>
+        <li data-sale><span>2</span><h3>Vede il totale</h3><p>In basso compare la sua prenotazione: quanti trattamenti, quanto tempo e quanto spende.</p></li>
+        <li data-sale><span>3</span><h3>Sceglie giorno e ora</h3><p>Solo i giorni di apertura e solo gli orari in cui tutti i trattamenti ci stanno, prima della chiusura.</p></li>
+        <li data-sale><span>4</span><h3>Ti arriva tutto</h3><p>Nome, giorno, ora, trattamenti, durata e totale. In un messaggio o direttamente nella tua agenda.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sez sez--avorio" id="prenotazioni" aria-labelledby="pren-titolo">
+    <div class="contenitore">
+      <div class="sez-testa">
+        <p class="occhiello">Due modi di prenotare</p>
+        <h2 id="pren-titolo" data-titolo>Scegli tu come <em>ricevere</em> le prenotazioni</h2>
+      </div>
+      <div class="pc-modi">
+        <article class="pc-modo" data-sale>
+          <p class="pc-modo__tag"><svg class="ic" aria-hidden="true"><use href="img/icone.svg?v=1#i-wa"/></svg>Su WhatsApp</p>
+          <h3>Il messaggio arriva già scritto</h3>
+          <p>La cliente sceglie giorno e ora tra quelli di apertura e preme un pulsante. Si apre WhatsApp con la richiesta completa: lei la invia, tu rispondi e confermi.</p>
+          <ul class="pc-spunte" role="list">
+            <li>Nessun programma da imparare</li>
+            <li>Usi il numero WhatsApp che hai già</li>
+            <li>Va bene anche WhatsApp Business</li>
+          </ul>
+        </article>
+        <article class="pc-modo pc-modo--scuro" data-sale>
+          <p class="pc-modo__tag"><svg class="ic" aria-hidden="true"><use href="img/icone.svg?v=1#i-cal"/></svg>Con Agendo</p>
+          <h3>Gli orari liberi veri, dalla tua agenda</h3>
+          <p>Il sito legge la tua agenda e mostra solo gli orari davvero liberi, per ogni operatrice. La prenotazione entra in agenda da sola: confermata subito, oppure in attesa della tua conferma.</p>
+          <ul class="pc-spunte" role="list">
+            <li>Mai due clienti nella stessa mezz’ora</li>
+            <li>Più trattamenti uno dopo l’altro, prenotati insieme</li>
+            <li>Se l’agenda non risponde, il sito passa da solo a WhatsApp</li>
+          </ul>
+        </article>
+      </div>
+      <p class="pc-nota" data-sale>Si può partire con WhatsApp e passare all’agenda più avanti: il sito resta lo stesso.</p>
+    </div>
+  </section>
+
+  <section class="sez" id="listino" aria-labelledby="listino-titolo">
+    <div class="contenitore pc-listino">
+      <figure class="pc-listino__foto velo" data-velo><img src="assets/img/pietre-1440.webp" srcset="assets/img/pietre-720.webp 720w, assets/img/pietre-1440.webp 1440w" sizes="(min-width: 960px) 40vw, 100vw" width="1440" height="2158" alt="Roller e pietra gua sha di quarzo rosa su un telo di lino, nella luce del sole" loading="lazy" decoding="async"></figure>
+      <div>
+        <p class="occhiello">Listino, pacchetti e buoni</p>
+        <h2 id="listino-titolo" data-titolo>Facili da cambiare, <em>sempre aggiornati</em></h2>
+        <ul class="pc-lista" role="list">
+          <li data-sale><h3>Listino</h3><p>Categorie, trattamenti, descrizioni, durate e prezzi. Per un nuovo trattamento basta una riga; quelli che non fai spariscono.</p></li>
+          <li data-sale><h3>Pacchetti e promozioni</h3><p>Percorso sposa, cicli di sedute, rituali in un pomeriggio. Il “prezzo invece di” si calcola da solo dal listino.</p></li>
+          <li data-sale><h3>Buoni regalo</h3><p>Chi regala sceglie un importo o un trattamento, scrive una dedica e vede il buono mentre lo compone. La richiesta ti arriva su WhatsApp.</p></li>
+          <li data-sale><h3>Orari e chiusure</h3><p>Orari della settimana, pausa pranzo, ferie e festività. Il sito mostra da solo “Aperto ora” o “Chiuso”.</p></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sez sez--salvia" id="privacy" aria-labelledby="privacy-titolo">
+    <div class="contenitore">
+      <div class="sez-testa sez-testa--riga">
+        <div>
+          <p class="occhiello">Leggero e rispettoso</p>
+          <h2 id="privacy-titolo" data-titolo>Niente cookie, <em>niente banner</em></h2>
+        </div>
+        <p class="intro" data-sale>Il sito non traccia nessuno. Per questo non serve il banner dei cookie, e le clienti arrivano subito al listino.</p>
+      </div>
+      <ul class="pc-griglia" role="list">
+        <li data-sale><h3>Veloce dal telefono</h3><p>Pensato prima per il telefono. Foto leggere, nessuna pubblicità, nessun video pesante.</p></li>
+        <li data-sale><h3>Tutto dentro il sito</h3><p>Caratteri e librerie stanno nel sito: aprendo la pagina non parte nessuna richiesta verso altri servizi.</p></li>
+        <li data-sale><h3>Mappa solo al tocco</h3><p>La mappa si carica solo se la cliente la chiede, e prima il sito lo dice.</p></li>
+        <li data-sale><h3>Informativa chiara</h3><p>Una pagina privacy scritta semplice, con WhatsApp e agenda spiegati, e l’avviso accanto a ogni modulo.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sez" id="domande" aria-labelledby="domande-titolo">
+    <div class="contenitore pc-faq">
+      <div class="sez-testa">
+        <p class="occhiello">Domande</p>
+        <h2 id="domande-titolo" data-titolo>Quello che chiede <em>un centro</em></h2>
+      </div>
+      <div class="faq">
+        <details><summary>Devo cambiare il modo in cui lavoro?</summary><div><p>No. Con WhatsApp le richieste arrivano nella chat che usi già. Con l’agenda, le prenotazioni entrano dove le guardi ogni giorno.</p></div></details>
+        <details><summary>E se una cliente sceglie un orario che non va bene?</summary><div><p>Con WhatsApp è una richiesta: rispondi tu e proponi un altro orario. Con l’agenda il sito mostra solo gli orari liberi, e puoi scegliere se confermare tu ogni prenotazione.</p></div></details>
+        <details><summary>I prezzi sul sito sono vincolanti?</summary><div><p>Accanto al totale c’è sempre scritto “indicativo”. Per i trattamenti che dipendono dalla persona si può scrivere “da”, per esempio “da 55 €”.</p></div></details>
+        <details><summary>Posso togliere i prezzi?</summary><div><p>Sì. Ogni parte si adatta: listino con o senza prezzi, solo alcune categorie, niente buoni regalo se non li fai.</p></div></details>
+        <details><summary>Funziona con più operatrici?</summary><div><p>Sì. Con l’agenda ogni operatrice ha i suoi orari, e il sito propone l’orario in cui almeno una è libera per tutti i trattamenti scelti.</p></div></details>
+        <details><summary>Le clienti devono registrarsi?</summary><div><p>No. Nome e telefono, la casella della privacy, e la prenotazione è fatta.</p></div></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="piede">
+  <div class="contenitore">
+    <div class="pc-chiusura">
+      <h2 data-titolo>Prova come <em>una cliente</em></h2>
+      <p>Arrivi fino al messaggio pronto per WhatsApp. Non parte niente finché non premi invia.</p>
+      <div class="apertura__azioni">
+        <a class="btn btn--wa btn--grande" href="./#trattamenti">Apri il sito di esempio</a>
+      </div>
+    </div>
+    <div class="piede__alto">
+      <div>
+        <a class="logo logo--chiaro" href="./"><span class="logo__nome">Velia</span><span class="logo__sotto">Beauty Center</span></a>
+        <p class="piede__frase">Sito dimostrativo per centri estetici.</p>
+      </div>
+      <nav aria-label="Pagine">
+        <ul role="list">
+          <li><a href="./">Il sito di esempio</a></li>
+          <li><a href="./#buoni">Buoni regalo</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2 class="piede__titoletto">Dati del centro</h2>
+        <p data-legale>Nome attività S.r.l. – P.IVA 00000000000 – Sede legale, Pescara</p>
+      </div>
+    </div>
+    <p class="piede__demo">Progetto dimostrativo: nome, prezzi, dati e foto sono di esempio.</p>
+  </div>
+</footer>
+
+<div class="barra barra--due" data-barra>
+  <nav class="barra__azioni" aria-label="Azioni rapide">
+    <a class="barra__btn" href="#come">Come funziona</a>
+    <a class="barra__btn barra__btn--pieno" href="./#trattamenti">Prova il sito</a>
+  </nav>
+</div>
+</body>
+</html>

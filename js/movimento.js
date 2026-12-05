@@ -16,7 +16,7 @@
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
   /* ---------- Apertura ---------- */
-  var foto = document.querySelector('.apertura__foto'), testo = $$('.apertura__testo > *');
+  var foto = document.querySelector('.apertura__foto'), testo = $$('.apertura__testo > *, .pc-apertura__testo > *, .pc-apertura .chat');
   html.classList.add('mov-ok');
   var tl = g.timeline({ defaults: { ease: ease } });
   if (foto) {
@@ -32,8 +32,8 @@
       scrollTrigger: { trigger: el, start: 'top 88%', once: true }
     });
   }
-  $$('main section:not(.apertura) [data-titolo], .piede [data-titolo]').forEach(function (el) { entra(el, { y: 34 }); });
-  $$('main section:not(.apertura) [data-sale]').forEach(function (el) { entra(el, { y: 20 }); });
+  $$('main section:not(.apertura):not(.pc-apertura) [data-titolo], .piede [data-titolo]').forEach(function (el) { entra(el, { y: 34 }); });
+  $$('main section:not(.apertura):not(.pc-apertura) [data-sale]').forEach(function (el) { entra(el, { y: 20 }); });
 
   /* ---------- Foto con il velo: tendina dall'alto ---------- */
   $$('main section:not(.apertura) [data-velo]').forEach(function (el) {
