@@ -312,7 +312,7 @@
     if (tel) righe.push('Telefono: ' + tel);
     righe.push(V.dataLunga(pren.giorno) + ' alle ' + V.hhmm(pren.ora));
     scelte.forEach(function (id) {
-      var v = VOCI[id], d = v.tipo === 'p' && v.sedute > 1 ? 'pacchetto da ' + v.sedute + ' sedute, prima seduta ' + V.durata(v.durata) : (v.tipo === 'p' ? 'pacchetto, ' : '') + V.durata(v.durata);
+      var v = VOCI[id], d = v.tipo === 'p' && v.sedute > 1 ? 'pacchetto da ' + v.sedute + ' sedute, prima seduta ' + v.durata + ' min' : (v.tipo === 'p' ? 'pacchetto, ' : '') + v.durata + ' min';
       righe.push('- ' + v.nome + ' (' + d + ') ' + (v.da ? 'da ' : '') + V.euroWa(v.prezzo));
     });
     righe.push('Durata totale: ' + V.durata(t.durata));
