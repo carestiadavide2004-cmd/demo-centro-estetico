@@ -41,6 +41,12 @@ La prima volta, con 16 richieste insieme, non è arrivata nessuna foto; una alla
 - [x] Foto grande del centro sostituita con 35884502 (niente doppioni). Tolte le foto non più usate (apertura-720/1440 e centro-cabina-720/1440), dopo aver controllato che nessun file le usasse.
 - [x] Controlli a 375×667, 390, 768 e 1440: testo mai coperto da barra o testata, una sola foto scaricata per misura, nessun errore.
 
+## Listino classico, galleria e boccetta 3D (5/12/2026)
+- [x] 1. Listino nuovo in config.js: 7 categorie (Sopracciglia e ciglia, Unghie, Ceretta, Epilazione laser, Viso, Corpo e massaggi, Trucco), 36 servizi con durata e prezzo indicativo. Scorciatoie a pastiglia in alto. Ceretta e laser a zone: più zone nello stesso carrello, si sommano. "Gratuita" per la consulenza laser. Pacchetti nuovi: laser ascelle e inguine 6 sedute, percorso sposa, mani e piedi, pausa relax. per-centri-estetici.html aggiornata.
+- [x] 2. "Guarda i lavori" per Unghie, Sopracciglia e ciglia, Trucco: 8 foto Pexels per categoria (assets/img/lavori, 720 e 1280), caricate solo all'apertura. Galleria a tutto schermo: si sfoglia col dito, zoom con due dita o doppio tocco, "Prenota questo".
+- [x] 3. Sezione "Colori" dopo il listino: boccetta 3D con Three.js 0.169 in locale (come Nova Pod), 4 schermate, entra da sinistra e gira di 360°, 4 colori con sfondo a strati, didascalie con linea e prezzo "da" dal listino, "Prenota le unghie". Con riduci movimento o senza WebGL: immagine ferma (boccetta-720/1440.webp, ricavata dal 3D) e lista.
+- [ ] 4. Revisione da designer (5 punti), ?v=4, commit, push, verifica online.
+
 ## Da dove ripartire
 Fatto. Prossimo passo possibile: accendere Agendo (vedi DECISIONI.md). Per riprovare: `python3 -m http.server` dalla cartella e aprire il sito.
 Foto originali in _foto-originali/ (non in git), codici Pexels qui sopra.

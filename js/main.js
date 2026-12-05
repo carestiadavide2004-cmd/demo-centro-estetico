@@ -11,9 +11,15 @@
 
   /* ---------- Dati dal listino ---------- */
   var VOCI = {}; // id -> { id, nome, durata, prezzo, da, tipo: 't'|'p', ... }
+  // Nelle categorie a zone (ceretta, laser) il nome completo dice anche la categoria: "Ceretta ascelle", "Laser ascelle"
   C.categorie.forEach(function (cat) {
-    cat.trattamenti.forEach(function (t) { VOCI[t.id] = Object.assign({ tipo: 't', categoria: cat.nome }, t); });
+    cat.trattamenti.forEach(function (t) {
+      var nome = cat.zone ? (cat.breve || cat.nome) + ' ' + t.nome.charAt(0).toLowerCase() + t.nome.slice(1) : t.nome;
+      VOCI[t.id] = Object.assign({ tipo: 't', categoria: cat.id }, t, { nome: nome, nomeBreve: t.nome });
+    });
   });
+  function prezzoTxt(v) { return v.prezzo === 0 ? 'Gratuita' : (v.da ? 'da ' : '') + V.euro(v.prezzo); }
+  function prezzoWa(v) { return v.prezzo === 0 ? 'gratuita' : (v.da ? 'da ' : '') + V.euroWa(v.prezzo); }
   C.pacchetti.forEach(function (p) {
     var invece = p.include.reduce(function (s, x) { var t = VOCI[x.id]; return s + (t ? t.prezzo * (x.volte || 1) : 0); }, 0);
     VOCI[p.id] = Object.assign({ tipo: 'p', invece: invece }, p);
@@ -31,30 +37,38 @@
 
   /* ---------- Listino ---------- */
   var boxSchede = $('[data-schede]'), boxListino = $('[data-listino]');
-  function htmlVoce(t) {
-    return '<li class="voce">' +
+  function htmlVoce(t, cat) {
+    var foto = (cat.lavori || []).filter(function (l) { return l.trattamento === t.id; }).length;
+    var prezzo = t.prezzo === 0 ? '<span class="voce__prezzo voce__prezzo--gratis">Gratuita</span>' : '<span class="voce__prezzo">' + (t.da ? '<small>da</small>' : '') + V.euro(t.prezzo) + '</span>';
+    return '<li class="voce' + (foto ? ' voce--foto' : '') + '">' +
       '<h3 class="voce__nome">' + V.esc(t.nome) + '</h3>' +
       '<p class="voce__desc">' + V.esc(t.descrizione) + '</p>' +
-      '<p class="voce__meta"><span class="voce__durata">' + V.durata(t.durata) + '</span><span class="voce__prezzo">' + (t.da ? '<small>da</small>' : '') + V.euro(t.prezzo) + '</span></p>' +
-      '<button class="aggiungi" type="button" data-aggiungi="' + t.id + '" aria-pressed="false" aria-label="Aggiungi ' + V.esc(t.nome) + '">' + ICONA('i-piu', 'ic-piu') + ICONA('i-check', 'ic-check') + '<span>Aggiungi</span></button>' +
+      (foto ? '<button class="voce__lavori" type="button" data-lavori="' + cat.id + '" data-da="' + t.id + '">' + ICONA('i-foto') + 'Guarda i lavori<small>' + foto + ' foto</small></button>' : '') +
+      '<p class="voce__meta"><span class="voce__durata">' + V.durata(t.durata) + '</span>' + prezzo + '</p>' +
+      '<button class="aggiungi" type="button" data-aggiungi="' + t.id + '" aria-pressed="false" aria-label="Aggiungi ' + V.esc(VOCI[t.id].nome) + '">' + ICONA('i-piu', 'ic-piu') + ICONA('i-check', 'ic-check') + '<span>Aggiungi</span></button>' +
       '</li>';
   }
   function costruisciListino() {
     if (!boxListino) return;
     boxSchede.innerHTML = C.categorie.map(function (c, i) {
-      return '<button class="scheda" type="button" role="tab" id="tab-' + c.id + '" aria-controls="cat-' + c.id + '" aria-selected="' + (i === 0) + '" tabindex="' + (i === 0 ? 0 : -1) + '" data-scheda="' + c.id + '">' + V.esc(c.nome) + '<small>' + c.trattamenti.length + '</small></button>';
+      return '<button class="scheda" type="button" role="tab" id="tab-' + c.id + '" aria-controls="cat-' + c.id + '" aria-selected="' + (i === 0) + '" tabindex="' + (i === 0 ? 0 : -1) + '" data-scheda="' + c.id + '"' + (c.breve ? ' aria-label="' + V.esc(c.nome) + '"' : '') + '>' + V.esc(c.breve || c.nome) + '</button>';
     }).join('');
     boxListino.innerHTML = C.categorie.map(function (c, i) {
       return '<div class="categoria" role="tabpanel" id="cat-' + c.id + '" aria-labelledby="tab-' + c.id + '"' + (i ? ' hidden' : '') + '>' +
         '<div class="categoria__lato">' +
           '<figure class="categoria__foto"><img src="assets/img/' + c.foto + '-720.webp" srcset="assets/img/' + c.foto + '-720.webp 720w, assets/img/' + c.foto + '-1440.webp 1440w" sizes="(min-width: 960px) 36vw, 100vw" width="720" height="480" alt="' + V.esc(c.alt) + '" loading="lazy" decoding="async"></figure>' +
           '<p class="categoria__intro">' + V.esc(c.intro) + '</p>' +
+          (c.zone ? '<p class="categoria__nota">' + ICONA('i-piu') + '<span>Puoi aggiungere più zone: durata e prezzo si sommano.</span></p>' : '') +
+          (c.lavori && c.lavori.length ? '<button class="btn btn--linea categoria__lavori" type="button" data-lavori="' + c.id + '">' + ICONA('i-foto') + 'Guarda i lavori<small>' + c.lavori.length + ' foto</small></button>' : '') +
+          (c.nota ? '<a class="link-freccia categoria__link" href="#pacchetti">' + V.esc(c.nota) + ICONA('i-freccia') + '</a>' : '') +
         '</div>' +
-        '<ul class="voci" role="list">' + c.trattamenti.map(htmlVoce).join('') + '</ul>' +
+        '<ul class="voci" role="list">' + c.trattamenti.map(function (t) { return htmlVoce(t, c); }).join('') + '</ul>' +
         '</div>';
     }).join('');
   }
-  function mostraCategoria(id, fuoco) {
+  function mostraCategoria(id, fuoco, scorri) {
+    if (!C.categorie.some(function (c) { return c.id === id; })) return;
+    if (scorri && boxSchede) boxSchede.scrollIntoView({ block: 'start', behavior: V.ridotto() ? 'auto' : 'smooth' });
     $$('[data-scheda]', boxSchede).forEach(function (b) {
       var on = b.getAttribute('data-scheda') === id;
       b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1;
@@ -222,7 +236,7 @@
     ui.righe.innerHTML = scelte.map(function (id) {
       var v = VOCI[id];
       var sotto = v.tipo === 'p' ? (v.sedute > 1 ? 'Pacchetto · ' + v.sedute + ' sedute, la prima ' + V.durata(v.durata) : 'Pacchetto · ' + V.durata(v.durata)) : V.durata(v.durata);
-      return '<li><span class="righe__nome">' + V.esc(v.nome) + '<small>' + sotto + '</small></span><span class="righe__prezzo">' + (v.da ? 'da ' : '') + V.euro(v.prezzo) + '</span>' +
+      return '<li><span class="righe__nome">' + V.esc(v.nome) + '<small>' + sotto + '</small></span><span class="righe__prezzo">' + prezzoTxt(v) + '</span>' +
         '<button class="righe__togli" type="button" data-togli="' + id + '">' + ICONA('i-cestino') + '<span class="sr-only">Togli ' + V.esc(v.nome) + '</span></button></li>';
     }).join('');
     var t = totali();
@@ -314,7 +328,7 @@
     righe.push(V.dataLunga(pren.giorno) + ' alle ' + V.hhmm(pren.ora));
     scelte.forEach(function (id) {
       var v = VOCI[id], d = v.tipo === 'p' && v.sedute > 1 ? 'pacchetto da ' + v.sedute + ' sedute, prima seduta ' + v.durata + ' min' : (v.tipo === 'p' ? 'pacchetto, ' : '') + v.durata + ' min';
-      righe.push('- ' + v.nome + ' (' + d + ') ' + (v.da ? 'da ' : '') + V.euroWa(v.prezzo));
+      righe.push('- ' + v.nome + ' (' + d + ') ' + prezzoWa(v));
     });
     righe.push('Durata totale: ' + V.durata(t.durata));
     righe.push('Totale indicativo: ' + (haDa() ? 'da ' : '') + V.euroWa(t.prezzo));
@@ -391,7 +405,7 @@
     sel.innerHTML = '<option value="">Scegli…</option>' +
       '<optgroup label="Pacchetti">' + C.pacchetti.map(function (p) { return '<option value="' + p.id + '">' + V.esc(p.nome) + ' – ' + V.euro(p.prezzo) + '</option>'; }).join('') + '</optgroup>' +
       C.categorie.map(function (c) {
-        return '<optgroup label="' + V.esc(c.nome) + '">' + c.trattamenti.map(function (t) { return '<option value="' + t.id + '">' + V.esc(t.nome) + ' – ' + (t.da ? 'da ' : '') + V.euro(t.prezzo) + '</option>'; }).join('') + '</optgroup>';
+        return '<optgroup label="' + V.esc(c.nome) + '">' + c.trattamenti.filter(function (t) { return t.prezzo > 0; }).map(function (t) { return '<option value="' + t.id + '">' + V.esc(VOCI[t.id].nome) + ' – ' + prezzoTxt(t) + '</option>'; }).join('') + '</optgroup>';
       }).join('');
     var libero = $('#b-libero');
     libero.min = B.minimoLibero; libero.max = B.massimoLibero;
@@ -493,6 +507,209 @@
   }
 
   /* ==========================================================================
+     GALLERIA "GUARDA I LAVORI": a tutto schermo, si sfoglia col dito,
+     zoom con due dita (o doppio tocco), foto caricate solo all'apertura.
+     ========================================================================== */
+  var gal = $('#galleria');
+  var gx = gal && {
+    binario: $('[data-g-binario]'), titolo: $('[data-g-titolo]'), conta: $('[data-g-conta]'), did: $('[data-g-didascalia]'),
+    info: $('[data-g-info]'), prenota: $('[data-g-prenota]'), prec: $('[data-g-prec]'), succ: $('[data-g-succ]')
+  };
+  var G = { foto: [], i: 0 };
+  var Z = { s: 1, x: 0, y: 0, img: null, pinch: null, pan: null, tocco: 0, tx: 0, ty: 0 };
+  function fileLavoro(f, w) { return 'assets/img/lavori/' + f + '-' + w + '.webp'; }
+  function carica(k) {
+    var fig = gx.binario.children[k];
+    if (!fig) return;
+    var img = fig.querySelector('img');
+    if (img.getAttribute('src')) return;
+    var l = G.foto[k];
+    img.sizes = '(min-width: 900px) 70vw, 100vw';
+    img.srcset = fileLavoro(l.foto, 720) + ' 720w, ' + fileLavoro(l.foto, 1280) + ' 1280w';
+    img.src = fileLavoro(l.foto, 1280);
+  }
+  function apriGalleria(catId, daTratt) {
+    var cat = C.categorie.find(function (c) { return c.id === catId; });
+    if (!gal || !cat || !cat.lavori || !cat.lavori.length) return;
+    G.foto = cat.lavori; G.i = -1;
+    var inizio = Math.max(0, G.foto.findIndex(function (l) { return l.trattamento === daTratt; }));
+    gx.titolo.textContent = cat.nome + ': i nostri lavori';
+    gx.binario.innerHTML = G.foto.map(function (l, k) {
+      return '<figure class="galleria__foto" role="group" aria-roledescription="foto" aria-label="' + (k + 1) + ' di ' + G.foto.length + '"><div class="galleria__zoom"><img alt="' + V.esc(l.alt) + '" decoding="async" draggable="false"></div></figure>';
+    }).join('');
+    V.apri(gal, { focus: gx.binario });
+    gx.binario.scrollLeft = inizio * gx.binario.clientWidth;
+    aggiornaGalleria(inizio);
+  }
+  function aggiornaGalleria(k) {
+    if (k === G.i) return;
+    azzeraZoom();
+    G.i = k;
+    [k, k + 1, k - 1].forEach(carica);
+    var l = G.foto[k], v = VOCI[l.trattamento];
+    gx.conta.textContent = (k + 1) + ' / ' + G.foto.length;
+    gx.did.textContent = l.didascalia;
+    gx.info.textContent = v ? v.nome + ' · ' + prezzoTxt(v) : '';
+    var dentro = v && scelte.indexOf(v.id) !== -1;
+    gx.prenota.hidden = !v;
+    gx.prenota.classList.toggle('is-dentro', !!dentro);
+    gx.prenota.querySelector('span').textContent = dentro ? 'Già nella prenotazione' : 'Prenota questo';
+    gx.prec.disabled = k === 0; gx.succ.disabled = k === G.foto.length - 1;
+  }
+  function vaiFoto(k) {
+    k = Math.max(0, Math.min(G.foto.length - 1, k));
+    gx.binario.scrollTo({ left: k * gx.binario.clientWidth, behavior: V.ridotto() ? 'auto' : 'smooth' });
+    aggiornaGalleria(k);
+  }
+  // Zoom: la foto si ingrandisce intorno al punto tra le due dita
+  function immagine() { var f = gx.binario.children[G.i]; return f && f.querySelector('img'); }
+  function disegnaZoom(morbido) {
+    if (!Z.img) return;
+    Z.img.style.transition = morbido ? 'transform .3s cubic-bezier(.22,.8,.2,1)' : 'none';
+    Z.img.style.transform = Z.s > 1.001 ? 'translate3d(' + Z.x.toFixed(1) + 'px,' + Z.y.toFixed(1) + 'px,0) scale(' + Z.s.toFixed(3) + ')' : '';
+    gal.classList.toggle('is-zoom', Z.s > 1.001);
+  }
+  function limitaZoom() {
+    var box = Z.img.parentNode, mx = Math.max(0, (Z.img.offsetWidth * Z.s - box.clientWidth) / 2), my = Math.max(0, (Z.img.offsetHeight * Z.s - box.clientHeight) / 2);
+    Z.x = Math.max(-mx, Math.min(mx, Z.x)); Z.y = Math.max(-my, Math.min(my, Z.y));
+  }
+  function azzeraZoom(morbido) {
+    var era = Z.s;
+    Z.s = 1; Z.x = 0; Z.y = 0; Z.pinch = null; Z.pan = null;
+    if (Z.img && era !== 1) disegnaZoom(morbido);
+    if (gal) gal.classList.remove('is-zoom');
+  }
+  function puntoNelBox(px, py) { // coordinate rispetto al centro della foto
+    var r = Z.img.parentNode.getBoundingClientRect();
+    return { x: px - (r.left + r.width / 2), y: py - (r.top + r.height / 2) };
+  }
+  function zoomA(px, py, s) {
+    Z.img = immagine(); if (!Z.img) return;
+    var m = puntoNelBox(px, py), lx = (m.x - Z.x) / Z.s, ly = (m.y - Z.y) / Z.s;
+    Z.s = s; Z.x = m.x - s * lx; Z.y = m.y - s * ly;
+    if (s <= 1) { Z.x = 0; Z.y = 0; } else limitaZoom();
+    disegnaZoom(true);
+  }
+  function preparaGalleria() {
+    if (!gal) return;
+    var b = gx.binario;
+    b.addEventListener('scroll', function () {
+      if (Z.s > 1.001) return;
+      var k = Math.round(b.scrollLeft / Math.max(1, b.clientWidth));
+      if (k !== G.i && k >= 0 && k < G.foto.length) aggiornaGalleria(k);
+    }, { passive: true });
+    var dist = function (a, c) { return Math.hypot(a.clientX - c.clientX, a.clientY - c.clientY); };
+    b.addEventListener('touchstart', function (e) {
+      if (e.touches.length === 2) {
+        Z.img = immagine(); if (!Z.img) return;
+        var a = e.touches[0], c = e.touches[1], m = puntoNelBox((a.clientX + c.clientX) / 2, (a.clientY + c.clientY) / 2);
+        Z.pinch = { d: dist(a, c), s: Z.s, lx: (m.x - Z.x) / Z.s, ly: (m.y - Z.y) / Z.s, scroll: G.i * b.clientWidth };
+        Z.pan = null;
+        e.preventDefault();
+      } else if (e.touches.length === 1) {
+        var t = e.touches[0];
+        Z.tx = t.clientX; Z.ty = t.clientY;
+        if (Z.s > 1.001) { Z.pan = { x: t.clientX - Z.x, y: t.clientY - Z.y }; }
+      }
+    }, { passive: false });
+    b.addEventListener('touchmove', function (e) {
+      if (Z.pinch && e.touches.length === 2) {
+        var a = e.touches[0], c = e.touches[1], m = puntoNelBox((a.clientX + c.clientX) / 2, (a.clientY + c.clientY) / 2);
+        Z.s = Math.max(1, Math.min(4, Z.pinch.s * dist(a, c) / Z.pinch.d));
+        Z.x = m.x - Z.s * Z.pinch.lx; Z.y = m.y - Z.s * Z.pinch.ly;
+        limitaZoom(); disegnaZoom(false);
+        b.scrollLeft = Z.pinch.scroll; // la foto non scivola via mentre si ingrandisce
+        if (e.cancelable) e.preventDefault();
+      } else if (Z.pan && e.touches.length === 1 && Z.s > 1.001) {
+        var t = e.touches[0];
+        Z.x = t.clientX - Z.pan.x; Z.y = t.clientY - Z.pan.y;
+        limitaZoom(); disegnaZoom(false);
+        if (e.cancelable) e.preventDefault();
+      }
+    }, { passive: false });
+    b.addEventListener('touchend', function (e) {
+      if (Z.pinch && e.touches.length < 2) {
+        Z.pinch = null;
+        if (Z.s < 1.08) azzeraZoom(true);
+        if (e.touches.length === 1 && Z.s > 1.001) { var t = e.touches[0]; Z.pan = { x: t.clientX - Z.x, y: t.clientY - Z.y }; }
+        Z.tocco = 0;
+        return;
+      }
+      if (e.touches.length) return;
+      Z.pan = null;
+      // Doppio tocco: ingrandisce (o torna normale) nel punto toccato
+      var t2 = e.changedTouches[0], ora = Date.now();
+      if (Math.abs(t2.clientX - Z.tx) > 12 || Math.abs(t2.clientY - Z.ty) > 12) { Z.tocco = 0; return; }
+      if (ora - Z.tocco < 300) { Z.tocco = 0; if (e.cancelable) e.preventDefault(); zoomA(t2.clientX, t2.clientY, Z.s > 1.001 ? 1 : 2.5); }
+      else Z.tocco = ora;
+    });
+    // Computer: doppio clic per ingrandire, trascina per spostare
+    b.addEventListener('dblclick', function (e) { zoomA(e.clientX, e.clientY, Z.s > 1.001 ? 1 : 2.5); });
+    b.addEventListener('mousedown', function (e) {
+      if (Z.s <= 1.001) return;
+      e.preventDefault();
+      var x0 = e.clientX - Z.x, y0 = e.clientY - Z.y;
+      var muovi = function (ev) { Z.x = ev.clientX - x0; Z.y = ev.clientY - y0; limitaZoom(); disegnaZoom(false); };
+      var su = function () { window.removeEventListener('mousemove', muovi); window.removeEventListener('mouseup', su); };
+      window.addEventListener('mousemove', muovi); window.addEventListener('mouseup', su);
+    });
+    gx.prec.addEventListener('click', function () { vaiFoto(G.i - 1); });
+    gx.succ.addEventListener('click', function () { vaiFoto(G.i + 1); });
+    gal.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); vaiFoto(G.i - 1); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); vaiFoto(G.i + 1); }
+    });
+    gx.prenota.addEventListener('click', function () {
+      var id = G.foto[G.i] && G.foto[G.i].trattamento, nuovo = id && scelte.indexOf(id) === -1;
+      // Prima si chiude la galleria, poi l'avviso compare sulla pagina
+      V.chiudi(gal).then(function () { if (nuovo) cambia(id, true); });
+    });
+    gal.addEventListener('close', function () { azzeraZoom(); Z.img = null; gx.binario.innerHTML = ''; });
+    // Se cambia la larghezza (telefono girato) resta sulla stessa foto
+    window.addEventListener('resize', function () { if (gal.open && Z.s <= 1.001) b.scrollLeft = G.i * b.clientWidth; });
+  }
+
+  /* ==========================================================================
+     COLORI: la boccetta 3D. La libreria (Three.js, in locale) si scarica solo
+     quando la sezione si avvicina. Con "riduci movimento", o se il 3D non parte,
+     resta l'immagine ferma con le 4 didascalie in lista.
+     ========================================================================== */
+  function preparaBoccetta() {
+    var sez = $('[data-boccetta]');
+    if (!sez) return;
+    var passi = (C.boccetta || []).filter(function (p) { return VOCI[p.trattamento]; });
+    $('[data-passi]', sez).innerHTML = passi.map(function (p, k) {
+      var v = VOCI[p.trattamento];
+      return '<li class="passo-b" data-passo data-smalto="' + p.smalto + '" data-colore="' + V.esc(p.colore) + '" data-sfondo="' + ((p.sfondo || [])[0] || '#FBF1EE') + '" data-lato="' + (k % 2 ? 'dx' : 'sx') + '" style="--tinta:' + p.smalto + '">' +
+        '<p class="passo-b__colore"><span class="passo-b__tinta" aria-hidden="true"></span>Smalto ' + V.esc(p.colore.toLowerCase()) + '</p>' +
+        '<h3 class="passo-b__nome">' + V.esc(v.nomeBreve) + '</h3>' +
+        '<p class="passo-b__prezzo">da ' + V.euro(v.prezzo) + ' · ' + V.durata(v.durata) + '</p></li>';
+    }).join('');
+    $('[data-strati]', sez).innerHTML = passi.map(function (p, k) {
+      var s = p.sfondo || ['#FBF1EE', '#F1DCD6'];
+      return '<i data-strato style="opacity:' + (k ? 0 : 1) + ';background:radial-gradient(70% 55% at 50% 52%, ' + s[0] + ' 0%, ' + s[0] + ' 30%, ' + s[1] + ' 100%)"></i>';
+    }).join('');
+    var ferma = function (err) {
+      if (err) console.warn('La boccetta 3D non parte: resta l’immagine ferma.', err);
+      sez.classList.remove('is-3d'); sez.classList.add('is-ferma');
+      if (window.ScrollTrigger) window.ScrollTrigger.refresh();
+    };
+    if (!document.documentElement.classList.contains('movimento') || !window.IntersectionObserver || !window.ResizeObserver) { ferma(); return; }
+    var gl = null;
+    try { var c = document.createElement('canvas'); gl = c.getContext('webgl2') || c.getContext('webgl'); } catch (e) { gl = null; }
+    if (!gl) { ferma(new Error('WebGL non disponibile')); return; }
+    sez.classList.add('is-3d');
+    var io = new IntersectionObserver(function (e) {
+      if (!e[0].isIntersecting) return;
+      io.disconnect();
+      import(new URL('js/boccetta.js?v=4', document.baseURI).href)
+        .then(function (m) { window.VBboccetta = m.avvia(sez); sez.classList.add('is-pronta'); })
+        .catch(ferma);
+    }, { rootMargin: '150% 0px' });
+    io.observe(sez);
+  }
+
+  /* ==========================================================================
      EVENTI
      ========================================================================== */
   costruisciListino();
@@ -501,11 +718,20 @@
   aggiornaBarra(false);
   preparaBuoni();
   preparaMappa();
+  preparaGalleria();
+  preparaBoccetta();
+  // Un link al sito con #unghie (o un'altra categoria) apre subito quella categoria
+  if (location.hash && C.categorie.some(function (c) { return '#' + c.id === location.hash; })) {
+    mostraCategoria(location.hash.slice(1));
+    window.addEventListener('load', function () { if (boxSchede) boxSchede.scrollIntoView({ block: 'start' }); });
+  }
 
   document.addEventListener('click', function (e) {
     var b;
     if ((b = e.target.closest('[data-aggiungi]'))) { var id = b.getAttribute('data-aggiungi'); cambia(id, scelte.indexOf(id) === -1); return; }
     if ((b = e.target.closest('[data-scheda]'))) { mostraCategoria(b.getAttribute('data-scheda')); return; }
+    if ((b = e.target.closest('[data-vai-categoria]'))) { e.preventDefault(); mostraCategoria(b.getAttribute('data-vai-categoria'), false, true); return; }
+    if ((b = e.target.closest('[data-lavori]'))) { apriGalleria(b.getAttribute('data-lavori'), b.getAttribute('data-da')); return; }
     if ((b = e.target.closest('[data-apri-prenotazione]'))) { apriFoglio(); return; }
     if ((b = e.target.closest('[data-togli]'))) {
       var tid = b.getAttribute('data-togli'), lista = $$('[data-togli]'), pos = lista.indexOf(b);

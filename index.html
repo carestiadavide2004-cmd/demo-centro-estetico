@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Centro estetico a Pescara – Velia Beauty Center</title>
-<meta name="description" content="Velia Beauty Center, centro estetico a Pescara: viso, corpo, massaggi, mani e piedi, epilazione, ciglia. Scegli i trattamenti, vedi durata e prezzo e prenota.">
+<meta name="description" content="Velia Beauty Center, centro estetico a Pescara: unghie, sopracciglia e ciglia, ceretta, epilazione laser, viso, corpo e trucco. Scegli i trattamenti, vedi durata e prezzo e prenota.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#FBF8F4">
 <link rel="icon" href="favicon.ico?v=3" sizes="any">
@@ -72,7 +72,7 @@
       <div class="apertura__testo">
         <p class="occhiello" data-sale><span>Centro estetico · <span data-cfg="citta">Pescara</span></span></p>
         <h1 id="titolo" data-titolo>Il tempo per te,<br> <em>senza fretta</em>.</h1>
-        <p class="intro" data-sale>Viso, corpo, massaggi e mani. Scegli i trattamenti e prenota dal telefono in un minuto.</p>
+        <p class="intro" data-sale>Unghie, ceretta, laser, viso e trucco. Scegli i trattamenti e prenota dal telefono in un minuto.</p>
         <div class="apertura__azioni" data-sale>
           <a class="btn btn--pieno btn--grande" href="#trattamenti"><svg class="ic" aria-hidden="true"><use href="img/icone.svg?v=3#i-cal"/></svg>Prenota un trattamento</a>
           <a class="btn btn--chiaro btn--grande" href="#buoni"><svg class="ic" aria-hidden="true"><use href="img/icone.svg?v=3#i-regalo"/></svg>Regala un buono</a>
@@ -98,6 +98,26 @@
       <div class="schede" role="tablist" aria-label="Categorie di trattamenti" data-schede></div>
       <div class="listino" data-listino>
         <noscript><p>Per vedere il listino e prenotare attiva JavaScript, oppure chiamaci al 324 080 6426.</p></noscript>
+      </div>
+    </div>
+  </section>
+
+  <!-- COLORI: boccetta di smalto in 3D (js/boccetta.js, caricato solo quando la sezione si avvicina) -->
+  <section class="boccetta" id="colori" aria-labelledby="bocc-titolo" data-boccetta>
+    <div class="boccetta__palco" data-palco>
+      <div class="boccetta__strati" aria-hidden="true" data-strati></div>
+      <div class="contenitore boccetta__testa" data-testa>
+        <p class="occhiello">Unghie</p>
+        <h2 id="bocc-titolo">Quattro colori,<br> <em>un giro</em></h2>
+        <p class="boccetta__sotto">Scorri: la boccetta gira e cambia colore.</p>
+      </div>
+      <figure class="boccetta__foto"><img src="assets/img/boccetta-720.webp" srcset="assets/img/boccetta-720.webp 720w, assets/img/boccetta-1440.webp 1440w" sizes="(min-width: 960px) 30vw, 60vw" width="720" height="960" alt="Boccetta di smalto color cipria in vetro spesso, con tappo alto color oro satinato" loading="lazy" decoding="async"></figure>
+      <canvas class="boccetta__tela" data-tela aria-hidden="true"></canvas>
+      <svg class="boccetta__linee" data-linee aria-hidden="true"></svg>
+      <ol class="boccetta__passi" role="list" data-passi></ol>
+      <div class="boccetta__avanza" aria-hidden="true"><span class="boccetta__binario"><span data-avanza></span></span><span data-conta-passo>1 / 4</span></div>
+      <div class="boccetta__fine" data-fine>
+        <a class="btn btn--pieno btn--grande" href="#trattamenti" data-vai-categoria="unghie">Prenota le unghie</a>
       </div>
     </div>
   </section>
@@ -346,6 +366,25 @@
   <div class="foglio__piede" data-piede>
     <p class="errore" role="alert" data-errore></p>
     <button class="btn btn--wa btn--grande btn--largo" type="button" data-invia><svg class="ic" aria-hidden="true"><use href="img/icone.svg?v=3#i-wa"/></svg><span data-invia-testo>Invia la richiesta su WhatsApp</span></button>
+  </div>
+</dialog>
+
+<!-- Galleria "Guarda i lavori" -->
+<dialog class="galleria" id="galleria" aria-labelledby="gal-titolo">
+  <div class="galleria__testa">
+    <h2 class="galleria__titolo" id="gal-titolo" data-g-titolo>Lavori</h2>
+    <p class="galleria__conta" data-g-conta></p>
+    <button class="galleria__chiudi" type="button" data-chiudi><svg class="ic" aria-hidden="true"><use href="img/icone.svg?v=4#i-chiudi"/></svg><span class="sr-only">Chiudi la galleria</span></button>
+  </div>
+  <div class="galleria__binario" data-g-binario tabindex="-1"></div>
+  <button class="galleria__freccia galleria__freccia--prec" type="button" data-g-prec><svg class="ic" aria-hidden="true"><use href="img/icone.svg?v=4#i-indietro"/></svg><span class="sr-only">Foto precedente</span></button>
+  <button class="galleria__freccia galleria__freccia--succ" type="button" data-g-succ><svg class="ic" aria-hidden="true"><use href="img/icone.svg?v=4#i-freccia"/></svg><span class="sr-only">Foto successiva</span></button>
+  <div class="galleria__piede">
+    <div class="galleria__testo" aria-live="polite">
+      <p class="galleria__didascalia" data-g-didascalia></p>
+      <p class="galleria__info"><span data-g-info></span><span class="galleria__esempio" data-solo-demo>Foto di esempio</span></p>
+    </div>
+    <button class="btn btn--pieno galleria__prenota" type="button" data-g-prenota><svg class="ic" aria-hidden="true"><use href="img/icone.svg?v=4#i-piu"/></svg><span>Prenota questo</span></button>
   </div>
 </dialog>
 

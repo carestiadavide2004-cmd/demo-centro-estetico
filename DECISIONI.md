@@ -40,3 +40,14 @@ Stato (5/12/2026): sito completo e provato in locale. Le scelte sotto sono state
 4. Il centro su tablet: foto alta più di uno schermo. Ora due colonne da 720 px e foto con larghezza massima.
 5. Titoli di buoni e centro attaccati al testo sotto: più respiro. Corretta anche la frase "il buono si compone qui accanto" (sul telefono è sopra): ora "L'anteprima si aggiorna mentre scrivi".
 Prima (sessione precedente): spazio vuoto sotto l'apertura, durata in maiuscolo, fascia chiara sotto il piè di pagina, schede e giorni attaccati al bordo.
+
+## Listino classico, galleria e boccetta (5/12/2026)
+- Nomi completi per le zone: nel listino si legge "Ascelle", nel carrello, nel messaggio WhatsApp, nei buoni e in Agendo "Ceretta ascelle" o "Laser ascelle". In Agendo i servizi vanno chiamati così.
+- Con più di 4 zone o trattamenti la prenotazione passa a WhatsApp (limite di Agendo già provato).
+- Le pastiglie sono le stesse schede di prima (una categoria alla volta), ma vanno a capo e si vedono tutte: la pagina non si allunga. Un link con #unghie (o un'altra categoria) apre quella categoria; "Prenota le unghie" fa lo stesso.
+- Prezzi indicativi per Pescara, scelti a mano (non presi da listini veri).
+- Galleria: foto orizzontali e verticali intere (niente tagli), sfondo scuro, "Foto di esempio" sempre visibile in demo. Zoom fatto a mano (touch): il pizzico del browser ingrandirebbe tutta la pagina.
+- Boccetta: corpo a pianta quadrata (si vede girare), marchio "Velia" sul davanti, tappo alto in oro satinato. Vetro con trasmissione vera. Three.js con la tela trasparente vede dietro il vetro un bianco fisso: nella copia locale c'è una sola riga cambiata (cerca "coloreTrasmissione") per usare il colore dello sfondo. Riflessi del vetro da uno studio scuro con tre pannelli di luce.
+- Sul telefono: meno pixel (massimo 1,6x) e meno segmenti. Si disegna solo se la sezione si vede e se lo scorrimento è cambiato.
+- Three.js: 670 KB sul disco, 170 KB compressi (GitHub Pages lo manda compresso). Si scarica solo vicino alla sezione.
+- Foto tolte perché non più usate (controllato con grep su HTML, CSS, JS e config): corpo-*, pacchetto-rituale-*.
