@@ -1,11 +1,11 @@
 # Decisioni — demo centro estetico
 
-Stato: il sito non è ancora scritto. Qui ci sono le scelte fatte leggendo i progetti di riferimento. Niente è stato ancora provato.
+Stato (5/12/2026): sito completo e provato in locale. Le scelte sotto sono state verificate.
 
 ## Cartelle
 - Agendo non è in ~/Desktop/"app prenotazioni": si trova in ~/Desktop/"WEB-APP DI PROVA"/"app prenotazioni".
 
-## Stile (da riportare in DIREZIONE.md)
+## Stile (dettagli in DIREZIONE.md)
 - Palette di partenza del brief. Titoli Newsreader leggero, testi Albert Sans (non usati nelle altre demo lette).
 - Foto: serie Pexels 66635xx dai toni cipria, più dettagli e ambienti.
 - Segno proposto: "il velo", una grande curva morbida sulle foto. Non l'arco, già usato in Studio Riflesso.
@@ -18,10 +18,12 @@ Stato: il sito non è ancora scritto. Qui ci sono le scelte fatte leggendo i pro
 - config.js: agendo { attivo: false, slug: "" }. Lo slug porta al codice attività tramite la raccolta pubblica slugs.
 - Le regole accettano un solo servizio per prenotazione, con fine = inizio + durata, e inizio alle mezz'ore.
 - Quindi, con più trattamenti: una sola transazione con una prenotazione per trattamento, una dopo l'altra. Ognuna parte alla mezz'ora dopo la fine della precedente: possono restare piccoli buchi.
-- Rischio da provare: Firestore limita le letture fatte dalle regole in una transazione (20). Secondo i conti fatti, 4-5 trattamenti sono il massimo. Oltre: WhatsApp. Da provare con l'emulatore locale su una copia delle regole.
+- Limite di Firestore (letture delle regole in una transazione): provato con l'emulatore su una COPIA delle regole, nella cartella temporanea. Con 1-4 trattamenti la transazione passa, con 5 o 6 viene rifiutata (anche con due operatrici). Quindi agendo.maxTrattamenti = 4: oltre, il foglio passa da solo a WhatsApp.
+- Lo stesso orario prenotato due volte viene rifiutato (fasce busySlots): verificato.
+- Se Agendo non risponde entro 12 secondi, o l'invio fallisce, il foglio passa a WhatsApp e tiene l'orario scelto. Se l'orario è appena stato preso, rilegge gli orari e chiede di sceglierne un altro.
 - Trattamenti e pacchetti si abbinano ad Agendo per nome. Se uno manca in Agendo, quella prenotazione passa a WhatsApp.
-- Le regole vogliono il telefono: con Agendo acceso il foglio avrà anche il campo telefono.
-- Firebase locale in js/vendor/firebase, caricato solo all'apertura della prenotazione. Resta esterno solo reCAPTCHA (App Check): va scritto nella privacy.
+- Campo telefono sempre presente: obbligatorio con Agendo (le regole lo vogliono), facoltativo con WhatsApp.
+- Firebase locale in js/vendor/firebase, caricato solo all'apertura della prenotazione. Resta esterno solo reCAPTCHA (App Check): spiegato in privacy.html.
 
 ## Cosa deve fare Davide in Agendo per accenderlo
 1. Creare un'attività di tipo "Centro estetico" (funziona ad appuntamenti) e tenerla pubblicata.
@@ -30,3 +32,11 @@ Stato: il sito non è ancora scritto. Qui ci sono le scelte fatte leggendo i pro
 4. Impostazioni → Sito web: accendere "Ricevi prenotazioni dal sito", scegliere la conferma automatica e scrivere l'indirizzo del sito. Gli orari passano a ogni 30 minuti.
 5. Anti-spam (App Check / reCAPTCHA): controllare che il dominio del sito sia tra quelli permessi. Non verificato.
 6. Dare a Claude lo slug, cioè la parte dopo /prenota/ nel link pubblico.
+
+## Revisione da designer (5/12/2026): i 5 punti deboli sistemati
+1. Tablet (768 px): la foto dell'apertura occupava tutto lo schermo e il titolo finiva sotto. Ora due colonne già da 720 px.
+2. Pacchetti: le schede del carosello si allungavano, con un grande vuoto tra elenco e prezzo. Ora hanno l'altezza del loro contenuto.
+3. Righe che scorrono di lato (categorie del listino, giorni del foglio): tagliate di netto, non si capiva che continuavano. Ora sfumano a destra finché c'è altro da vedere.
+4. Il centro su tablet: foto alta più di uno schermo. Ora due colonne da 720 px e foto con larghezza massima.
+5. Titoli di buoni e centro attaccati al testo sotto: più respiro. Corretta anche la frase "il buono si compone qui accanto" (sul telefono è sopra): ora "L'anteprima si aggiorna mentre scrivi".
+Prima (sessione precedente): spazio vuoto sotto l'apertura, durata in maiuscolo, fascia chiara sotto il piè di pagina, schede e giorni attaccati al bordo.

@@ -1,26 +1,18 @@
 # Progresso — demo centro estetico "Velia Beauty Center"
 
-## Punto esatto (notte del 4/12/2026): lavoro FERMATO su richiesta di Davide
-Siamo a metà del passo 1. Il sito non esiste ancora: nessun HTML, CSS, config.js o JS del sito.
-Niente è online: nessun repository GitHub creato, nessun push, Pages non attivo.
-Davide ha chiesto di non pubblicare e di non fare push quella notte.
+## Punto esatto (5/12/2026)
+Sito completo e provato in locale. Prossimo passo: pubblicazione su GitHub Pages e verifica online.
 
 ## Passi
 - [x] 0. Letti i riferimenti (Fiammalenta, preventivatore, Agendo, Studio Riflesso). Nessuno è stato modificato.
-- [ ] 1. Direzione, caratteri e foto — A METÀ
-  - [x] git init, .gitignore, robots.txt ("Disallow: /")
-  - [x] Caratteri in fonts/: Newsreader (normale e corsivo) e Albert Sans, con le licenze
-  - [x] Librerie in js/vendor/: GSAP, ScrollTrigger, Leaflet, Firebase 13.0.0 (app, app-check, firestore)
-  - [x] Foto scelte (elenco sotto)
-  - [ ] Firebase: firebase-app-check.js e firebase-firestore.js importano ancora firebase-app.js da gstatic. Cambiare in ./firebase-app.js
-  - [ ] Foto: ritagliare, dare lo stesso tono, WebP in più misure in assets/img, e credits.md
-  - [ ] Scrivere DIREZIONE.md, favicon, og.jpg 1200x630
-- [ ] 2. config.js e index.html
-- [ ] 3. Prenotazione (barra, foglio, messaggio WhatsApp)
-- [ ] 4. Buoni regalo con anteprima
-- [ ] 5. Agendo: js/agendo.js, spento, da provare solo con dati finti
-- [ ] 6. per-centri-estetici.html, privacy.html, 404.html
-- [ ] 7. Controlli a 390, 768, 1440 px (foglio, buono, WhatsApp, niente richieste esterne, niente cookie)
+- [x] 1. Direzione (DIREZIONE.md), caratteri locali, librerie locali, foto WebP 720/1440, credits.md, favicon, og.jpg
+- [x] 2. config.js e index.html (listino a schede, pacchetti, buoni, centro, contatti, mappa solo con indirizzo)
+- [x] 3. Prenotazione: barra, foglio, 14 giorni, orari ogni 30 min, telefono, messaggio WhatsApp nel formato del brief
+- [x] 4. Buoni regalo con anteprima in tempo reale
+- [x] 5. Agendo pronto e spento (js/agendo.js). Provato con un Firebase finto e con l'emulatore su una copia delle regole: fino a 4 trattamenti in una transazione va, dal quinto no → maxTrattamenti 4
+- [x] 6. per-centri-estetici.html, privacy.html, 404.html
+- [x] 7. Controlli a 390, 768, 1440 px: nessuno scorrimento laterale, nessun errore, nessuna richiesta esterna, 0 cookie
+- [x] 7b. Revisione da designer (5 punti sistemati, vedi DECISIONI.md)
 - [ ] 8. Repository "demo-centro-estetico", Pages, push e verifica online
 
 ## Foto scelte (Pexels)
@@ -43,4 +35,5 @@ La prima volta, con 16 richieste insieme, non è arrivata nessuna foto; una alla
 | Pacchetti e altro | 6663566, 6663584, 6724305 |
 
 ## Da dove ripartire
-Finire il passo 1 (Firebase locale, foto, DIREZIONE.md), poi il passo 2.
+Pubblicare (passo 8). Per riprovare: `python3 -m http.server` dalla cartella e aprire il sito.
+Foto originali in _foto-originali/ (non in git), codici Pexels qui sopra.

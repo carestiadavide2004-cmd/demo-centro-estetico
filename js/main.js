@@ -148,7 +148,7 @@
     AG.stato = 'carica';
     disegnaFoglio();
     conTempo((async function () {
-      var mod = await import(new URL('js/agendo.js?v=1', document.baseURI).href);
+      var mod = await import(new URL('js/agendo.js?v=2', document.baseURI).href);
       var api = await mod.collega({ slug: AGC.slug, firebase: AGC.firebase, appCheckSiteKey: AGC.appCheckSiteKey });
       return { mod: mod, api: api };
     })(), 12000).then(function (r) {
@@ -266,6 +266,7 @@
       var titolo = V.dataLunga(g.data) + (g.chiuso ? ', chiuso' : g.pieno ? ', nessun orario libero' : '');
       return '<button class="giorno" type="button" role="radio" aria-checked="' + on + '" aria-label="' + titolo + '"' + (off ? ' disabled' : '') + ' data-giorno="' + g.data + '"><small>' + etich + '</small><strong>' + p.g + '</strong><small>' + (g.chiuso ? 'chiuso' : g.pieno ? 'pieno' : V.MESI[p.m].slice(0, 3)) + '</small></button>';
     }).join('');
+    if (window.VBbordo) window.VBbordo(ui.giorni);
 
     var orari = pren.giorno ? orariPer(pren.giorno, ag) : [];
     if (orari === null) { ui.orari.innerHTML = ''; ui.aiuto.textContent = 'Carico gli orari liberi…'; return; }
@@ -529,6 +530,12 @@
     mostraCategoria(tab[(i + (e.key === 'ArrowRight' ? 1 : tab.length - 1)) % tab.length].getAttribute('data-scheda'), true);
   });
   modulo.addEventListener('submit', function (e) { e.preventDefault(); invia(); });
+  // Sfumatura a destra finché la riga ha ancora elementi da scoprire
+  function bordo(el) { el.classList.toggle('a-fine', el.scrollLeft + el.clientWidth >= el.scrollWidth - 4); }
+  [boxSchede, ui.giorni].forEach(function (el) { if (!el) return; el.addEventListener('scroll', function () { bordo(el); }, { passive: true }); });
+  window.addEventListener('resize', function () { if (boxSchede) bordo(boxSchede); });
+  if (boxSchede) bordo(boxSchede);
+  window.VBbordo = bordo;
   // Un'altra scheda del browser ha cambiato la prenotazione
   window.addEventListener('storage', function (e) {
     if (e.key !== CHIAVE) return;
