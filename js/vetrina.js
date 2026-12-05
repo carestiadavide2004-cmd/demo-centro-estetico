@@ -75,6 +75,7 @@ export function avvia(tela, colori, aColore) {
     envMap: studio, envMapIntensity: 1.1, specularIntensity: 0.8
   });
   const oro = new THREE.MeshPhysicalMaterial({ color: new THREE.Color('#e2c48e'), metalness: 1, roughness: 0.3, clearcoat: 0.3, clearcoatRoughness: 0.35, envMapIntensity: 1.15 });
+  const oroLucido = new THREE.MeshPhysicalMaterial({ color: new THREE.Color('#ecd3a0'), metalness: 1, roughness: 0.12, envMapIntensity: 1.3 });
   const oroScuro = new THREE.MeshPhysicalMaterial({ color: new THREE.Color('#b8955c'), metalness: 1, roughness: 0.42, envMapIntensity: 1 });
   // Lacca nera prugna, molto lucida
   const lacca = new THREE.MeshPhysicalMaterial({ color: new THREE.Color('#1c1216'), metalness: 0, roughness: 0.18, clearcoat: 1, clearcoatRoughness: 0.04, envMap: studio, envMapIntensity: 1.3 });
@@ -228,8 +229,12 @@ export function avvia(tela, colori, aColore) {
     const p = new THREE.Group();
     const giro = new THREE.Group(); p.add(giro);
     const base = new THREE.Group(); base.position.x = -0.32; giro.add(base);
-    base.add(tornio(cilindro(0.31, 1.12, 0.05), oro));
-    const fascia = tornio([[0.313, 0.9], [0.313, 0.96]], oroScuro); base.add(fascia);
+    // Astuccio: base appena più larga in basso, fascia lucida in alto, marchio in verticale
+    base.add(tornio([[0, 0], [0.3, 0], [0.322, 0.012], [0.33, 0.04], [0.33, 0.1], [0.312, 0.16], [0.31, 0.86], [0.31, 0.88], [0, 0.88]], oro));
+    base.add(tornio([[0, 0.88], [0.314, 0.88], [0.318, 0.9], [0.318, 1.1], [0.31, 1.12], [0, 1.12]], oroLucido));
+    base.add(tornio([[0.333, 0.1], [0.333, 0.115]], oroScuro));
+    const nomeR = new THREE.Mesh(new THREE.CylinderGeometry(0.312, 0.312, 0.62, 32, 1, true, -0.4, 0.8), new THREE.MeshStandardMaterial({ map: scritta('Velia', null, 256, 1024, true), transparent: true, metalness: 0.6, roughness: 0.5, depthWrite: false, color: '#9a7440' }));
+    nomeR.position.y = 0.5; base.add(nomeR);
     const manica = tornio(cilindro(0.255, 0.5, 0.02, false, true), oroScuro); manica.position.y = 0.72; base.add(manica);
     // Lo stick: cilindro con la punta tagliata in obliquo
     const sg = new THREE.CylinderGeometry(0.205, 0.205, 0.62, SEG / 2, 6);
@@ -242,7 +247,7 @@ export function avvia(tela, colori, aColore) {
     const stick = new THREE.Mesh(sg, rossettoMat); stick.position.y = 0.92; base.add(stick);
     const tappo = new THREE.Group(); base.add(tappo);
     tappo.add(tornio([[0.24, 0], [0.315, 0], [0.32, 0.03], ...cilindro(0.32, 0.98, 0.05, false, true).slice(1)], oro));
-    const anello = tornio([[0.322, 0.06], [0.322, 0.1]], oroScuro); tappo.add(anello);
+    tappo.add(tornio([[0.324, 0.04], [0.324, 0.16]], oroLucido));
     p.add(ombra(2.0, 1.2));
     const chiuso = 0.86;
     const su0 = 0.6, st0 = 0.72;
@@ -281,7 +286,7 @@ export function avvia(tela, colori, aColore) {
     top.rotation.x = -Math.PI / 2; top.position.y = 0.343; coperchio.add(top);
     p.add(ombra(2.6, 1.5));
     return {
-      pezzi: [{ p, giro, ritardo: 0, base: 0.2 }], w: 2.0, h: 1.8,
+      pezzi: [{ p, giro, ritardo: 0, base: 0.2 }], w: 2.0, h: 2.1,
       azzera() { coperchio.position.set(0, 0.86, 0); coperchio.rotation.set(0, 0, 0); },
       anima(t) {
         const su = liscio(0.1, 1.0, t);
@@ -299,14 +304,17 @@ export function avvia(tela, colori, aColore) {
     const asse = new THREE.Group(); asse.position.y = -1.3; giro.add(asse);
     asse.add(tornio(cilindro(0.2, 1.5, 0.05), lacca));
     const coll = tornio([[0.205, 1.47], [0.205, 1.53]], oroScuro); asse.add(coll);
-    const tappo = tornio(cilindro(0.206, 1.08, 0.07, false, true), oro); tappo.position.y = 1.5; asse.add(tappo);
+    const tappo = new THREE.Group(); tappo.position.y = 1.5; asse.add(tappo);
+    tappo.add(tornio(cilindro(0.206, 1.08, 0.07, false, true), oro));
+    tappo.add(tornio([[0.209, 0.0], [0.209, 0.07]], oroLucido));
+    const stelo = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.05, 0.7, 16), oroScuro); stelo.position.y = -0.35; tappo.add(stelo);
     // Scritta verticale sul tubo
     const nome = new THREE.Mesh(new THREE.CylinderGeometry(0.202, 0.202, 1.0, 32, 1, true, -0.5, 1.0), new THREE.MeshStandardMaterial({ map: scritta('Velia', null, 256, 1024, true), transparent: true, metalness: 0.8, roughness: 0.35, depthWrite: false }));
     nome.position.y = 0.72; asse.add(nome);
     p.add(ombra(2.8, 1.0));
     const o = {
       pezzi: [{ p, giro, ritardo: 0, base: 0.4 }], w: 1.9, h: 2.4,
-      azzera() { giro.position.y = 0; },
+      azzera() { giro.position.y = 0; tappo.position.y = 1.5; },
       // In una vetrina larga sta più in diagonale; in una alta quasi in piedi
       inclina(stretto) {
         const a = stretto ? 0.66 : 0.34, c = Math.cos(a), sn = Math.sin(a);
@@ -314,7 +322,7 @@ export function avvia(tela, colori, aColore) {
         incl.position.y = 1.29 * c + 0.21 * sn + 0.1;
         o.h = 2 * incl.position.y; o.w = 2 * (1.29 * sn + 0.21 * c);
       },
-      anima(t) { giro.position.y = Math.sin(t * 1.1) * 0.035; }
+      anima(t) { giro.position.y = Math.sin(t * 1.1) * 0.035; tappo.position.y = 1.5 + liscio(0.2, 1.1, t) * 0.34; }
     };
     return o;
   }
@@ -351,10 +359,10 @@ export function avvia(tela, colori, aColore) {
   // Ogni oggetto si adatta alla vetrina: occupa circa tre quarti dell'altezza
   function adatta(o) {
     if (o.inclina) o.inclina(stretto);
-    const s = Math.min(visibileH * (stretto ? 0.76 : 0.62) / o.h, visibileW * (stretto ? 0.64 : 0.9) / o.w);
+    const s = Math.min(visibileH * (stretto ? 0.8 : 0.62) / o.h, visibileW * (stretto ? 0.7 : 0.9) / o.w);
     o.scala = s;
     o.radice.scale.setScalar(s);
-    o.radice.position.y = -o.h * s * 0.5 - (stretto ? 0.05 : 0.18);
+    o.radice.position.y = -o.h * s * 0.5 + (stretto ? 0.1 : -0.18);
     o.fuori = visibileW / 2 + o.w * s * 0.75 + 0.4; // distanza da cui entra
   }
   let sporco = true, larghezzaPrima = 0;

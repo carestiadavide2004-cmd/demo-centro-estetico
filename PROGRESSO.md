@@ -52,7 +52,7 @@ La prima volta, con 16 richieste insieme, non è arrivata nessuna foto; una alla
 - [x] 1. Vetrina in cima al listino: sotto le pastiglie sul telefono (circa 214 px a 390), colonna ferma a sinistra sul computer. Al cambio categoria l'oggetto vecchio esce da un lato e il nuovo entra dall'altro girando, poi gira piano. Tinta di fondo a strati con opacity.
 - [x] 2. Oggetti 3D in js/vetrina.js: mascara (sopracciglia), tre smalti che cambiano colore (unghie), vasetto satinato con coperchio sollevato (viso), rossetto che si apre (trucco). Foto Pexels per ceretta, laser e corpo con la stessa entrata e zoom lento.
 - [x] 3. Un solo canvas, caricato quando il listino si avvicina; si ferma fuori schermo e con la scheda nascosta (provato: 0 disegni fuori schermo). Pixel ratio massimo 2. Immagini ferme vetrina-<oggetto>-480/960.webp con riduci movimento o senza WebGL.
-- [ ] 4. Controlli, 3 punti deboli, ?v=, pubblicazione
+- [x] 4. Controlli a 390, 375×667 e 1440: tutte le categorie, entrate e uscite, tinte, foto, "Guarda i lavori", carrello, riduci movimento. Revisione da designer, 3 punti: (1) oggetti più grandi sul telefono, (2) astuccio del rossetto con fasce lucide e marchio, (3) il mascara si apre appena e mostra lo stelo. In più: niente incrocio al centro tra oggetto vecchio e nuovo, pastiglie su due righe anche a 375, 3D scaricato solo quando si comincia a scorrere. File alla versione 5 (main.js 6, vetrina.js 1). Pubblicato.
 
 ## Da dove ripartire
 Fatto. Prossimo passo possibile: accendere Agendo (vedi DECISIONI.md). Per riprovare: `python3 -m http.server` dalla cartella e aprire il sito.
