@@ -247,17 +247,6 @@ window.CONFIG = {
     }
   ],
 
-  /* ---------- SEZIONE 3D DELLA BOCCETTA ----------
-     I 4 colori dello smalto: a ogni colore la didascalia mostra un trattamento delle unghie
-     con il suo prezzo "da", preso dal listino qui sopra.
-     sfondo: i due toni chiari della sfumatura dietro la boccetta.  */
-  boccetta: [
-    { colore: "Cipria", smalto: "#D9A6A0", sfondo: ["#FBF1EE", "#F1DCD6"], trattamento: "manicure" },
-    { colore: "Rosso classico", smalto: "#A3172A", sfondo: ["#FBEFEC", "#EFD3CF"], trattamento: "semipermanente-mani" },
-    { colore: "Nude", smalto: "#C9A28C", sfondo: ["#FAF4EE", "#EEE1D4"], trattamento: "ricostruzione-gel" },
-    { colore: "Bordeaux", smalto: "#5E1626", sfondo: ["#F8EFEF", "#E9D6D8"], trattamento: "pedicure" }
-  ],
-
   /* ---------- BUONI REGALO ---------- */
   buoni: {
     importi: [50, 80, 100, 150],

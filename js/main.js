@@ -670,46 +670,6 @@
   }
 
   /* ==========================================================================
-     COLORI: la boccetta 3D. La libreria (Three.js, in locale) si scarica solo
-     quando la sezione si avvicina. Con "riduci movimento", o se il 3D non parte,
-     resta l'immagine ferma con le 4 didascalie in lista.
-     ========================================================================== */
-  function preparaBoccetta() {
-    var sez = $('[data-boccetta]');
-    if (!sez) return;
-    var passi = (C.boccetta || []).filter(function (p) { return VOCI[p.trattamento]; });
-    $('[data-passi]', sez).innerHTML = passi.map(function (p, k) {
-      var v = VOCI[p.trattamento];
-      return '<li class="passo-b" data-passo data-smalto="' + p.smalto + '" data-colore="' + V.esc(p.colore) + '" data-sfondo="' + ((p.sfondo || [])[0] || '#FBF1EE') + '" data-lato="' + (k % 2 ? 'dx' : 'sx') + '" style="--tinta:' + p.smalto + '">' +
-        '<p class="passo-b__colore"><span class="passo-b__tinta" aria-hidden="true"></span>Smalto ' + V.esc(p.colore.toLowerCase()) + '</p>' +
-        '<h3 class="passo-b__nome">' + V.esc(v.nomeBreve) + '</h3>' +
-        '<p class="passo-b__prezzo">da ' + V.euro(v.prezzo) + ' · ' + V.durata(v.durata) + '</p></li>';
-    }).join('');
-    $('[data-strati]', sez).innerHTML = passi.map(function (p, k) {
-      var s = p.sfondo || ['#FBF1EE', '#F1DCD6'];
-      return '<i data-strato style="opacity:' + (k ? 0 : 1) + ';background:radial-gradient(70% 55% at 50% 52%, ' + s[0] + ' 0%, ' + s[0] + ' 30%, ' + s[1] + ' 100%)"></i>';
-    }).join('');
-    var ferma = function (err) {
-      if (err) console.warn('La boccetta 3D non parte: resta l’immagine ferma.', err);
-      sez.classList.remove('is-3d'); sez.classList.add('is-ferma');
-      if (window.ScrollTrigger) window.ScrollTrigger.refresh();
-    };
-    if (!document.documentElement.classList.contains('movimento') || !window.IntersectionObserver || !window.ResizeObserver) { ferma(); return; }
-    var gl = null;
-    try { var c = document.createElement('canvas'); gl = c.getContext('webgl2') || c.getContext('webgl'); } catch (e) { gl = null; }
-    if (!gl) { ferma(new Error('WebGL non disponibile')); return; }
-    sez.classList.add('is-3d');
-    var io = new IntersectionObserver(function (e) {
-      if (!e[0].isIntersecting) return;
-      io.disconnect();
-      import(new URL('js/boccetta.js?v=5', document.baseURI).href)
-        .then(function (m) { window.VBboccetta = m.avvia(sez); sez.classList.add('is-pronta'); })
-        .catch(ferma);
-    }, { rootMargin: '150% 0px' });
-    io.observe(sez);
-  }
-
-  /* ==========================================================================
      EVENTI
      ========================================================================== */
   costruisciListino();
@@ -719,7 +679,6 @@
   preparaBuoni();
   preparaMappa();
   preparaGalleria();
-  preparaBoccetta();
   // Un link al sito con #unghie (o un'altra categoria) apre subito quella categoria
   if (location.hash && C.categorie.some(function (c) { return '#' + c.id === location.hash; })) {
     mostraCategoria(location.hash.slice(1));

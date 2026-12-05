@@ -47,6 +47,13 @@ La prima volta, con 16 richieste insieme, non è arrivata nessuna foto; una alla
 - [x] 3. Sezione "Colori" dopo il listino: boccetta 3D con Three.js 0.169 in locale (come Nova Pod), 4 schermate, entra da sinistra e gira di 360°, 4 colori con sfondo a strati, didascalie con linea e prezzo "da" dal listino, "Prenota le unghie". Con riduci movimento o senza WebGL: immagine ferma (boccetta-720/1440.webp, ricavata dal 3D) e lista.
 - [x] 4. Revisione da designer, 5 punti corretti: (1) foto del pacchetto laser ritagliata su gamba e manipolo, senza la divisa a fumetti; (2) descrizioni del laser meno ripetitive; (3) riga "6 appuntamenti · il primo 50 min" che andava a capo male; (4) riflesso del vetro più morbido; (5) sul telefono la linea della didascalia parte dalla base della boccetta ed è corta. In più: foto verticali della galleria intere anche sul computer, link #unghie che apre la categoria, lista ferma visibile sopra gli strati. File alla versione 4 (main.js e boccetta.js alla 5). Pubblicato.
 
+## Vetrina 3D dentro il listino (5/12/2026)
+- [x] 0. Tolta la sezione separata della boccetta (HTML, CSS, codice, dati in config.js, js/boccetta.js, immagini boccetta-*). Three.js resta in js/vendor: serve alla vetrina.
+- [ ] 1. Vetrina in cima al listino
+- [ ] 2. Oggetti 3D (unghie, trucco, viso, sopracciglia) e foto per ceretta, laser, corpo
+- [ ] 3. Prestazioni, pausa, immagini ferme
+- [ ] 4. Controlli, 3 punti deboli, ?v=, pubblicazione
+
 ## Da dove ripartire
 Fatto. Prossimo passo possibile: accendere Agendo (vedi DECISIONI.md). Per riprovare: `python3 -m http.server` dalla cartella e aprire il sito.
 Foto originali in _foto-originali/ (non in git), codici Pexels qui sopra.

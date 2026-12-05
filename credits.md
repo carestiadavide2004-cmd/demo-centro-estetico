@@ -25,7 +25,6 @@ L'epilazione è ritagliata per togliere il piede. Nessun video.
 | laser-*.webp | https://www.pexels.com/photo/16032298/ |
 | trucco-*.webp | https://www.pexels.com/photo/6662437/ |
 | pacchetto-laser-*.webp | https://www.pexels.com/photo/35103880/ |
-| boccetta-*.webp | Non è una foto: è un'immagine del modello 3D della sezione "Colori", fatto nel codice (js/boccetta.js) |
 
 ## Galleria "Guarda i lavori" (assets/img/lavori/, WebP a 720 e 1280 px)
 Foto di esempio da Pexels, mostrate con la scritta "Foto di esempio". Per una cliente vera si sostituiscono con le sue foto (stessi nomi, oppure nomi nuovi in config.js).
@@ -64,5 +63,5 @@ Foto di esempio da Pexels, mostrate con la scritta "Foto di esempio". Per una cl
 ## Librerie (tutte dentro il sito, nessun CDN)
 - GSAP 3 e ScrollTrigger (licenza standard GreenSock, gratuita)
 - Leaflet (BSD-2), con mappe © OpenStreetMap, caricate solo al tocco
-- Three.js 0.169 (MIT, js/vendor/three-0.169), la stessa versione della demo Nova Pod. Caricato solo quando la sezione della boccetta si avvicina. Una piccola modifica segnata nel file: il colore dietro il vetro.
+- Three.js 0.169 (MIT, js/vendor/three-0.169), la stessa versione della demo Nova Pod. Caricato solo quando il listino si avvicina. Una piccola modifica segnata nel file: il colore dietro il vetro.
 - Firebase JS SDK 13.0.0 (Apache 2.0), caricato solo se Agendo è acceso e solo all'apertura della prenotazione
