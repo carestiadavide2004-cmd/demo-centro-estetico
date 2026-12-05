@@ -14,12 +14,12 @@ Lusso discreto da spa, luminoso e calmo: carta color latte, luce del mattino sul
 | Latte | #FBF8F4 | fondo principale |
 | Avorio | #F3ECE4 | sezioni alternate, schede |
 | Cipria | #E8CFC6 | superfici d'accento, buono regalo |
-| Rosa antico | #C99A8E | solo decorazione e linee (su latte 2,4:1: mai testo) |
-| Rosa profondo | #9A5F53 | testo d'accento e link su chiaro (5,4:1 su latte) |
+| Rosa antico | #C99A8E | solo decorazione e linee (su latte 2,3:1: mai testo) |
+| Rosa profondo | #874F44 | testo d’accento e link su chiaro (6,1:1 su latte, 5,5:1 su avorio) |
 | Salvia | #A8B5A0 | decorazione, pastiglie scelte su scuro |
-| Salvia scura | #5E6B58 | pulsante principale (testo latte 5,6:1), sezione buoni |
-| Cacao | #2E2623 | testi (14,9:1 su latte), piè di pagina |
-| Cacao chiaro | #6A5C55 | testi secondari (6,0:1 su latte) |
+| Salvia scura | #5E6B58 | pulsante principale (testo latte 5,3:1), sezione buoni |
+| Cacao | #2E2623 | testi (14:1 su latte), piè di pagina |
+| Cacao chiaro | #6A5C55 | testi secondari (6,1:1 su latte; mai su cipria) |
 | Ottone | #B08D57 | solo filetti sottili e la cornice del buono |
 | Verde WhatsApp | #1F7A4D | solo il pulsante finale che apre WhatsApp (testo bianco 5,3:1) |
 
