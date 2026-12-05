@@ -1692,7 +1692,7 @@ function isVersionServiceProvider(provider) {
     const component = provider.getComponent();
     return component?.type === "VERSION" /* ComponentType.VERSION */;
 }
-const name$q = "https://www.gstatic.com/firebasejs/13.0.0/firebase-app.js";
+const name$q = "./firebase-app.js";
 const version$1 = "0.16.3";
 /**
  * @license
@@ -1710,7 +1710,7 @@ const version$1 = "0.16.3";
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-const logger = new Logger('https://www.gstatic.com/firebasejs/13.0.0/firebase-app.js');
+const logger = new Logger('./firebase-app.js');
 const name$p = "@firebase/app-compat";
 const name$o = "@firebase/analytics-compat";
 const name$n = "@firebase/analytics";
