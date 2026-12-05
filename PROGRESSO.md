@@ -1,7 +1,7 @@
 # Progresso — demo centro estetico "Velia Beauty Center"
 
 ## Punto esatto (5/12/2026)
-Sito completo e provato in locale. Prossimo passo: pubblicazione su GitHub Pages e verifica online.
+Sito pubblicato e verificato online: https://carestiadavide2004-cmd.github.io/demo-centro-estetico/
 
 ## Passi
 - [x] 0. Letti i riferimenti (Fiammalenta, preventivatore, Agendo, Studio Riflesso). Nessuno è stato modificato.
@@ -13,7 +13,7 @@ Sito completo e provato in locale. Prossimo passo: pubblicazione su GitHub Pages
 - [x] 6. per-centri-estetici.html, privacy.html, 404.html
 - [x] 7. Controlli a 390, 768, 1440 px: nessuno scorrimento laterale, nessun errore, nessuna richiesta esterna, 0 cookie
 - [x] 7b. Revisione da designer (5 punti sistemati, vedi DECISIONI.md)
-- [ ] 8. Repository "demo-centro-estetico", Pages, push e verifica online
+- [x] 8. Repository pubblico "demo-centro-estetico", Pages attivo, verificato online (pagine, 404, prenotazione, buono, link WhatsApp, 0 cookie, nessuna richiesta esterna)
 
 ## Foto scelte (Pexels)
 Gli originali da 2000 px sono in /private/tmp/claude-501/s/849252466087/scratchpad/orig, una cartella temporanea: se non ci sono più, riscaricarli uno alla volta da
@@ -35,5 +35,5 @@ La prima volta, con 16 richieste insieme, non è arrivata nessuna foto; una alla
 | Pacchetti e altro | 6663566, 6663584, 6724305 |
 
 ## Da dove ripartire
-Pubblicare (passo 8). Per riprovare: `python3 -m http.server` dalla cartella e aprire il sito.
+Fatto. Prossimo passo possibile: accendere Agendo (vedi DECISIONI.md). Per riprovare: `python3 -m http.server` dalla cartella e aprire il sito.
 Foto originali in _foto-originali/ (non in git), codici Pexels qui sopra.
