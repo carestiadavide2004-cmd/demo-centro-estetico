@@ -191,7 +191,7 @@ window.CONFIG = {
     },
     {
       id: "corpo", nome: "Corpo e massaggi", breve: "Corpo",
-      vetrina: { foto: "vetrina-corpo", tinta: "#F0E8DF", alt: "Lettino da massaggio con asciugamano arrotolato e una candela" },
+      vetrina: { foto: "vetrina-corpo", tinta: "#F0E8DF", alt: "Oli per massaggio, lavanda secca e pietre su un telo di lino" },
       intro: "Per staccare, sciogliere le tensioni o sentire le gambe più leggere.",
       trattamenti: [
         { id: "massaggio-rilassante", nome: "Massaggio rilassante", descrizione: "Movimenti lenti e avvolgenti con olio tiepido, su tutto il corpo.", durata: 50, prezzo: 45 },

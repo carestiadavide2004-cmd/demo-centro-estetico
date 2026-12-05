@@ -51,3 +51,14 @@ Prima (sessione precedente): spazio vuoto sotto l'apertura, durata in maiuscolo,
 - Sul telefono: meno pixel (massimo 1,6x) e meno segmenti. Si disegna solo se la sezione si vede e se lo scorrimento è cambiato.
 - Three.js: 670 KB sul disco, 170 KB compressi (GitHub Pages lo manda compresso). Si scarica solo vicino alla sezione.
 - Foto tolte perché non più usate (controllato con grep su HTML, CSS, JS e config): corpo-*, pacchetto-rituale-*.
+
+## Vetrina 3D dentro il listino (5/12/2026)
+- La sezione separata della boccetta è stata tolta. Il 3D ora sta nella vetrina in cima al listino.
+- La vetrina prende il posto della foto di ogni categoria: sul telefono una fascia sotto le pastiglie, sul computer la colonna di sinistra che resta ferma mentre la lista scorre. Le vecchie foto delle categorie (ciglia, mani, epilazione, laser, viso, massaggi, trucco) non servivano più: controllate con grep e tolte.
+- Il listino mostra una categoria alla volta (schede): la vetrina cambia quando si tocca una pastiglia, quando si arriva con un link #categoria o con "Prenota" da un'altra parte. Non c'è un cambio "scorrendo", perché le categorie non stanno una sotto l'altra.
+- Direzione: se la categoria nuova è più avanti nella fila, entra da destra; se è prima, da sinistra. Il vecchio oggetto esce dall'altro lato e il nuovo parte un attimo dopo, così non si incrociano.
+- Oggetti: mascara (sopracciglia e ciglia), tre smalti cipria, rosso, nude che ogni 3,6 secondi passano al colore dopo (cipria, rosso, nude, bordeaux) con la tinta dello sfondo che segue la boccetta al centro, vasetto in vetro satinato con coperchio oro sollevato (viso), rossetto oro che si apre (trucco). Tutti con il marchio "Velia" in oro.
+- Foto: ceretta 8272391 (cera dorata e stecca di legno), laser 263201 (cabina bianca, nessun apparecchio con marchio), corpo 3865676 (oli, lavanda, pietre). La foto del lettino con l'asciugamano era già usata in "Il centro": scartata per non avere doppioni.
+- Dati in config.js: "vetrina" in ogni categoria (oggetto o foto, tinta) e "smalti" (colori e tinte).
+- Prestazioni: un solo canvas e un solo oggetto alla volta. Il ciclo si ferma quando la vetrina non si vede o la scheda è nascosta, e quando c'è una foto senza oggetti in movimento. Pixel ratio massimo 2. Il modulo si scarica quando il listino è a poco più di uno schermo di distanza.
+- Con riduci movimento o senza WebGL: niente 3D (non si scarica), immagini ferme degli oggetti ricavate dal 3D e foto senza zoom.
